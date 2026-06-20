@@ -1,0 +1,103 @@
+/* Main page layout */
+.orders-page-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.orders-page-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    text-align: center; /* Centers the text */
+    color: #00c2e8; 
+    letter-spacing: -0.5px; /* Matches the empty state styling */
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Individual order card structure */
+.order-card {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background-color: var(--bg-primary, #ffffff);
+    border: 1px solid var(--border-color, #eaeaea);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.order-restaurant-image {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 16px;
+}
+
+.order-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 4px;
+}
+
+.order-restaurant-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary, #333);
+}
+
+.order-date {
+    font-size: 14px;
+    color: var(--text-secondary, #666);
+}
+
+.order-price-container {
+    padding-left: 16px;
+}
+
+.order-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #00c2e8;
+}
+
+/* Empty state UI styling */
+.empty-orders-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--bg-secondary, #f8f9fa);
+    border-radius: 16px;
+    margin: 32px 0;
+}
+
+.empty-state-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.empty-orders-state h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #00c2e8;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.empty-orders-state p {
+    font-size: 16px;
+    color: var(--text-secondary, #666);
+    margin: 0;
+    max-width: 420px;
+    line-height: 1.5;
+}

@@ -1,0 +1,124 @@
+/* Full page wrapper matching the login page's soft background */
+.registration-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    background-color: #f4f5f7; 
+    padding: 40px 20px; 
+}
+
+/* The main card container */
+.registration-card {
+    width: 100%;
+    max-width: 480px; /* Slightly wider than login to accommodate side-by-side fields */
+    padding: 48px 40px;
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); 
+    position: relative; 
+}
+
+/* Title styling matching the login page */
+.registration-title {
+    text-align: center;
+    margin: 0 0 32px 0;
+    margin-top: 20px;
+    color: #202125;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Accent line under the title */
+.registration-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background-color: #009DE0; 
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+/* Role selection buttons container */
+.role-toggle-container {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px; /* Breathing room before the form fields */
+}
+
+/* Overriding default button margins for the toggle layout */
+.role-toggle-container .custom-button {
+    margin-top: 0;
+    padding: 12px 16px;
+    flex: 1; /* Makes both buttons take equal width */
+}
+
+/* Side-by-side layout for coordinates (Address X and Y) */
+.coordinate-fields {
+    display: flex;
+    gap: 16px;
+}
+
+.coordinate-fields > * {
+    flex: 1;
+}
+
+/* Global error message styling */
+.global-error-message {
+    color: #d32f2f; /* Deeper, more readable red */
+    background-color: #fdecea; /* Soft red background */
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #f5c2c7; /* Subtle border for definition */
+}
+
+/* Form actions area */
+.registration-form-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Floating Back Button at the top left */
+.back-to-home-btn {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background: transparent;
+    border: none;
+    color: #666666;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+.back-to-home-btn:hover {
+    color: #009DE0; 
+}
+
+/* Floating Switch Page Button at the top right */
+.switch-page-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    border: none;
+    color: #666666;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.switch-page-btn:hover {
+    color: #009DE0; 
+}

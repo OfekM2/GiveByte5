@@ -1,0 +1,75 @@
+.manage-wrapper {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.manage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.manage-header h2 {
+    font-size: 28px;
+    color: #202125;
+    margin: 0;
+}
+
+.manage-header button {
+    width: 150px;
+}
+
+.restaurant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.restaurant-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e4e4e9;
+}
+
+.restaurant-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    color: #202125;
+}
+
+.restaurant-info p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.restaurant-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.restaurant-actions button {
+    margin-top: 0;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 16px;
+    transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 0.8;
+}

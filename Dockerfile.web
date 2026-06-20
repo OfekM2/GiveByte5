@@ -1,0 +1,14 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY .env .
+COPY src/web_server/package*.json src/web_server/
+
+WORKDIR /app/src/web_server
+
+RUN npm install
+
+COPY src/web_server .
+
+CMD ["node", "app.js"]

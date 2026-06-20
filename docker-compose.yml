@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  tcp-server:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    # Passes the port argument to the GiveByte C++ server
+    command: ["${TCP_PORT:-8080}"]
+    volumes:
+      # Maps the data directory so database.txt is preserved correctly
+      - ./data:/app/build/data
+    ports:
+      - "${TCP_PORT:-8080}:${TCP_PORT:-8080}"
+
+  web-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    env_file:
+      - .env
+    ports:
+      # Exposes the Express server to your local machine
+      - "${MVC_PORT:-3000}:${MVC_PORT:-3000}"
+    environment:
+      - TCP_HOST=tcp-server
+      - TCP_PORT=${TCP_PORT:-8080}
+    depends_on:
+      - tcp-server
+
+  web-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.react
+    ports:
+      - "${CLIENT_PORT:-3001}:3000"
+    volumes:
+      - ./src/web_client:/app/src/web_client
+      - /app/src/web_client/node_modules
+    environment:
+      - REACT_APP_API_URL=http://localhost:${MVC_PORT:-3000}
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - web-server

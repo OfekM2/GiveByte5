@@ -1,0 +1,43 @@
+/* Container for the quantity controls */
+.quantity-controller {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #dcf2f9; /* Light cyan background matching Wolt */
+    border-radius: 20px;
+    padding: 4px 8px;
+    width: 90px; /* Fixed width to keep layout stable */
+    height: 36px;
+}
+
+/* Base styles for the buttons (+, -, trash) */
+.qty-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00c2e8; /* Main Wolt cyan color */
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.qty-btn:hover {
+    opacity: 0.7;
+}
+
+/* Specific style for the trash can icon */
+.trash-btn {
+    color: #0087a1; /* Slightly darker shade for the trash icon */
+}
+
+/* The number in the middle */
+.qty-amount {
+    font-weight: bold;
+    font-size: 15px;
+    color: #0087a1;
+}

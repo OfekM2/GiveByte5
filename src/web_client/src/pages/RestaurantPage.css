@@ -1,0 +1,239 @@
+/* Container */
+.restaurant-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Hero Section */
+.restaurant-hero {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 24px 24px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    color: white;
+}
+
+.restaurant-title {
+    margin: 0 0 8px 0;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.restaurant-desc {
+    margin: 0;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Categories Navigation */
+.menu-categories {
+    margin-bottom: 32px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.menu-categories ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+}
+
+.menu-categories li {
+    padding: 12px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: #707070;
+    white-space: nowrap;
+}
+
+.menu-categories li.active {
+    color: #000000;
+    border-bottom: 3px solid #00c2e8; /* Wolt's brand color accent */
+}
+
+/* Menu Container & Grid */
+.menu-container {
+    padding-bottom: 60px;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.menu-category-section {
+    margin-bottom: 40px;
+}
+
+.category-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #202125;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.empty-products-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--bg-secondary, #f8f9fa); 
+    border-radius: 16px;
+    margin: 32px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); 
+}
+
+.empty-state-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.empty-products-state h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #00c2e8;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.empty-products-state p {
+    font-size: 16px;
+    color: var(--text-secondary, #666);
+    margin: 0;
+    max-width: 420px;
+    line-height: 1.5;
+}
+
+/* Product Card */
+.product-card {
+    display: flex;
+    justify-content: space-between;
+    background: var(--bg-secondary);
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.product-info {
+    flex: 1;
+    padding-right: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.product-desc {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #707070;
+    flex-grow: 1;
+}
+
+.product-price {
+    font-weight: 600;
+    color: #000000;
+}
+
+/* Product Actions (Image & Button) */
+.product-actions {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.add-to-cart-btn {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #e0f7fa;
+    color: #00acc1;
+    border: none;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #b2ebf2;
+}
+
+/* Loading State */
+.loading-spinner {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: #707070;
+}
+
+/* Error State */
+.error-container {
+    text-align: center;
+    padding: 50px;
+}
+
+.error-title {
+    color: #d9534f;
+    margin-bottom: 16px;
+    font-size: 24px;
+}
+
+.error-message {
+    color: #707070;
+    font-size: 16px;
+}

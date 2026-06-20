@@ -1,0 +1,148 @@
+/* Full page wrapper with a clean, soft background */
+.login-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  background-color: #f4f5f7; 
+  padding: 20px;
+}
+
+/* The main card container */
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 48px 40px;
+  background-color: var(--bg-secondary);
+  border-radius: 12px; /* Complements your 8px button radius */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); 
+  position: relative; 
+}
+
+/* Floating Back Button at the top left */
+.back-to-home-btn {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: transparent;
+  border: none;
+  color: #666666;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.back-to-home-btn:hover {
+  color: #009DE0; /* Matched to your custom primary color */
+}
+
+/* Title styling */
+.login-title {
+  text-align: center;
+  margin: 0 0 32px 0;
+  color: #202125;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Accent line under the title using your brand color */
+.login-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  background-color: #009DE0; 
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Form actions area - pushing the buttons down */
+.login-form-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+ Custom Button Styles
+ ========================================= */
+
+.custom-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%; /* Full width button for the form */
+  padding: 16px 24px; /* Spacious padding for comfortable clicking */
+  border-radius: 8px; /* Rounded corners matching the input fields */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.1s ease; /* Smooth hover and click animations */
+}
+
+/* Small Variant - For inline actions like lists or headers */
+.custom-button.sm {
+  width: fit-content !important;
+  min-width: 0 !important;
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+
+/* Primary Variant - Main styling */
+.custom-button.primary {
+  background-color: #009DE0; /* Primary blue color */
+  color: #ffffff;
+}
+
+/* Hover state - When the mouse is over the button */
+.custom-button.primary:hover:not(:disabled) {
+  background-color: #0087c1; /* Slightly darker shade on hover */
+}
+
+/* Active state - When the user is physically clicking the button */
+.custom-button.primary:active:not(:disabled) {
+  transform: scale(0.98); /* Slight shrink effect for click feedback */
+}
+
+/* Disabled state - When the button is turned off (e.g., during server requests) */
+.custom-button:disabled {
+  background-color: #e4e4e9;
+  color: #a3a3a9;
+  cursor: not-allowed;
+}
+
+/* Danger Variant - For cancel/delete actions */
+.custom-button.danger {
+  background-color: #ff4d4f; /* Red color */
+  color: #ffffff;
+}
+
+.custom-button.danger:hover:not(:disabled) {
+  background-color: #e63946;
+}
+
+.custom-button.danger:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.custom-button.secondary {
+  background-color: transparent;
+  color: #009DE0;
+  border: 2px solid #009DE0;
+  margin-top: 12px;
+}
+
+.custom-button.secondary:hover:not(:disabled) {
+  background-color: #f0f8ff;
+}
+
+.custom-button.secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}

@@ -1,0 +1,46 @@
+/* Wrapper for the entire input group */
+.form-input-container {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column; /* Stack label, input, and error message vertically */
+}
+  
+/* Label text styling */
+.form-input-label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #202125; /* Dark gray text color */
+}
+  
+/* Main input field styling */
+.form-input-field {
+    padding: 14px 16px; /* Spacious padding for comfortable typing */
+    background-color: #F3F3F5; /* Light gray background for default state */
+    border: 2px solid transparent; /* Transparent border to maintain sizing */
+    border-radius: 8px; /* Rounded corners */
+    font-size: 16px;
+    color: #202125;
+    transition: all 0.2s ease; /* Smooth transition for focus and error states */
+}
+
+/* State when the user clicks inside the input */
+.form-input-field:focus {
+    outline: none; /* Remove default browser outline */
+    background-color: var(--bg-secondary); /* Change background to clean white */
+    border-color: #009DE0; /* Add primary blue border */
+}
+
+/* Styling applied dynamically when a validation error occurs */
+.form-input-field.error {
+    background-color: #fff0f0; /* Light red background */
+    border-color: #e61932; /* Prominent red border for error feedback */
+}
+  
+/* Error message text displayed below the input */
+.form-input-error-text {
+    color: #e61932; /* Red text color */
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 500;
+}

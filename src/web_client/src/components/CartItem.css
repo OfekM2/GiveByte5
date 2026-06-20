@@ -1,0 +1,53 @@
+/* Container for the individual cart item */
+.cart-item-container {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* Space between the text details and the controller */
+.cart-item-action {
+    margin-right: 16px; 
+}
+
+.cart-item-details {
+    flex: 1; /* Takes up all available middle space */
+    text-align: left;
+}
+
+.cart-item-header {
+    margin-bottom: 4px;
+}
+
+.cart-item-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #202125;
+}
+
+.cart-item-description {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    color: #707070;
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+.cart-item-price {
+    font-size: 14px;
+    color: #202125;
+}
+
+/* Image on the right side */
+.cart-item-image-wrapper {
+    margin-left: 16px;
+}
+
+.cart-item-image {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+}

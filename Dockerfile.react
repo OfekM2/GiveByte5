@@ -1,0 +1,15 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY src/web_client/package*.json src/web_client/
+
+WORKDIR /app/src/web_client
+
+RUN npm install
+
+COPY src/web_client .
+
+EXPOSE 3000
+
+CMD ["npm", "start"]

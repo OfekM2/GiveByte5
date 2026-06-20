@@ -1,0 +1,43 @@
+/* Center the content vertically and horizontally */
+.not-found-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    text-align: center;
+    padding: 20px;
+}
+
+.not-found-title {
+    font-size: 120px;
+    margin: 0;
+    color: #d9534f;
+}
+
+.not-found-subtitle {
+    font-size: 32px;
+    margin-bottom: 16px;
+    color: #333;
+}
+
+.not-found-text {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 32px;
+}
+
+/* Primary action button styling */
+.home-button {
+    display: inline-block;
+    background-color: #00c2e8;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.home-button:hover {
+    background-color: #00a8c9;
+}

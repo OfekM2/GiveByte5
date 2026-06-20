@@ -1,0 +1,136 @@
+.homepage-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #00c2e8;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.see-all-btn {
+  background: none;
+  border: none;
+  color: #00c2e8;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.see-all-btn:hover {
+  opacity: 0.8;
+}
+
+.restaurants-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  
+  scrollbar-width: none; 
+  -ms-overflow-style: none;  
+}
+
+.restaurants-carousel::-webkit-scrollbar {
+  display: none; 
+}
+
+.carousel-item {
+  flex-shrink: 0; 
+}
+
+.empty-restaurants-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  background-color: var(--bg-secondary, #f8f9fa); 
+  border-radius: 16px;
+  margin: 32px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); 
+  width: 100%; /* Keeps it centered in the carousel */
+}
+
+.empty-restaurants-state .empty-state-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.empty-restaurants-state h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #00c2e8; /* The Wolt blue accent */
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.empty-restaurants-state p {
+  font-size: 16px;
+  color: var(--text-secondary, #666);
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.loading-message, 
+.error-message, 
+.empty-message {
+  padding: 20px 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.restaurant-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block; 
+}
+
+/* =========================================
+   Dark Mode Overrides - Categories
+   ========================================= */
+
+/* Category items/buttons background and text */
+.dark-mode .category-item,
+.dark-mode .category-button {
+    background-color: #1e1e1e; /* Dark card background */
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .category-item:hover,
+.dark-mode .category-button:hover {
+    background-color: #2a2a2a; /* Slightly lighter on hover */
+}
+
+/* Update the category title text color for better contrast */
+.dark-mode .category-title {
+    color: #00c2e8; /* Bright Wolt blue pops better on dark */
+}
+
+/* Dimming images slightly so they aren't blinding in dark mode */
+.dark-mode .category-image,
+.dark-mode .category-icon {
+    filter: brightness(0.85) contrast(1.1);
+    transition: filter 0.3s ease;
+}
+
+.dark-mode .category-item:hover .category-image,
+.dark-mode .category-button:hover .category-icon {
+    filter: brightness(1) contrast(1.1); /* Bring back to full brightness on hover */
+}

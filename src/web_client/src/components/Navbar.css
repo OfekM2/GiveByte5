@@ -1,0 +1,190 @@
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: var(--bg-secondary); 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease; 
+}
+
+.navbar-logo-link {
+    text-decoration: none;
+    display: flex; 
+    align-items: center;
+}
+
+.navbar-logo-image {
+    height: 40px; 
+    object-fit: contain; 
+    padding: 5px 0;
+}
+
+.navbar-search {
+    flex-grow: 1;
+    max-width: 500px;
+    margin: 0 24px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-width: 120px;
+    justify-content: flex-end;
+}
+
+/* New Theme Toggle Button */
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--bg-primary);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.clickable-profile {
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary); 
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-login, .btn-signup {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-login {
+    color: #00c2e8;
+    background-color: transparent;
+}
+
+.btn-login:hover {
+    background-color: var(--bg-primary);
+}
+
+.btn-signup {
+    color: #ffffff;
+    background-color: #00c2e8;
+    border: none;
+}
+
+.btn-signup:hover {
+    background-color: #00a8c9;
+}
+
+.btn-logout {
+    background-color: transparent;
+    color: #ff4d4f;
+    border: 1px solid #ff4d4f;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 12px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-logout:hover {
+    background-color: #ff4d4f;
+    color: #ffffff;
+}
+
+/* --- Cart Toggle Button --- */
+.cart-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #00c2e8;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.cart-toggle-btn:hover {
+    background-color: #00a8c9;
+}
+
+.cart-badge {
+    background-color: var(--bg-secondary);
+    color: #00c2e8;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.custom-button.history-btn {
+    background-color: rgba(0, 194, 232, 0.1);
+    color: #00c2e8; 
+    border: none;
+    border-radius: 24px; 
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.custom-button.history-btn:hover {
+    background-color: rgba(0, 194, 232, 0.2); 
+}
+
+.custom-button.history-btn:active {
+    transform: scale(0.97); 
+}

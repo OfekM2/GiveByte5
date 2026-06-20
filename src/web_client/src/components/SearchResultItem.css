@@ -1,0 +1,23 @@
+.search-item-image {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.search-item-icon {
+    font-size: 20px;
+    width: 32px;
+    text-align: center;
+}
+
+.search-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-item-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+}

@@ -1,0 +1,15 @@
+# ignore compiled files
+build/
+
+data/database.txt
+
+# ignore system files
+.DS_Store
+Thumbs.db
+
+# ignore IDE files
+.vscode/
+
+# ignore node modules
+src/web_server/node_modules/
+src/web_client/node_modules/

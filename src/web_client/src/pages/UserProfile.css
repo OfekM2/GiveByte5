@@ -1,0 +1,182 @@
+/* Main Layout */
+.profile-page-wrapper {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    background-color: #f8f9fa; /* Light Wolt-like background */
+    min-height: calc(100vh - 80px);
+}
+
+.profile-container {
+    background-color: var(--bg-secondary);
+    width: 100%;
+    max-width: 450px;
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+}
+
+/* Header Section */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.image-wrapper {
+    margin-bottom: 16px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 3px solid #e5f5f8;
+}
+
+.profile-avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #009de0;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #202125;
+}
+
+.profile-subtitle {
+    margin: 4px 0 0 0;
+    font-size: 15px;
+    color: #70767d;
+}
+
+/* Details Section (Read Only) */
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    background-color: #f0f4f8; /* Soft background for items */
+    padding: 16px;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.detail-item:hover {
+    background-color: #e8eef3;
+}
+
+.detail-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #70767d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.detail-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #202125;
+}
+
+/* Role Badge */
+.role-badge {
+    display: inline-block;
+    background-color: #e5f5f8;
+    color: #009de0;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+    width: fit-content;
+}
+
+/* Status States */
+.profile-loading, .profile-error {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.profile-loading {
+    color: #009de0;
+}
+
+.profile-error {
+    color: #c62828;
+}
+
+/* =========================================
+   Dark Mode Overrides
+   ========================================= */
+
+   .dark-mode .profile-page-wrapper {
+    background-color: #121212;
+}
+
+.dark-mode .profile-container {
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .profile-header {
+    border-bottom: 1px solid #333333;
+}
+
+.dark-mode .profile-avatar {
+    border-color: #2a2a2a; 
+}
+
+.dark-mode .profile-title,
+.dark-mode .detail-value {
+    color: #ffffff;
+}
+
+.dark-mode .profile-subtitle,
+.dark-mode .detail-label {
+    color: #a0a0a0;
+}
+
+.dark-mode .detail-item {
+    background-color: #2a2a2a;
+}
+
+.dark-mode .detail-item:hover {
+    background-color: #333333;
+}
+
+/* Adjusting the badge for better contrast on dark backgrounds */
+.dark-mode .role-badge {
+    background-color: #004d6e; /* Darker shade of your brand blue */
+    color: #e5f5f8;
+}
+
+/* Lighter red for better readability in dark mode */
+.dark-mode .profile-error {
+    color: #ef5350; 
+}

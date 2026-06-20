@@ -1,0 +1,78 @@
+/* Full page wrapper styling to match the application's background */
+.login-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    background-color: var(--bg-secondary, #f8f9fa); /* Soft homepage background */
+    padding: 20px;
+    transition: background-color 0.3s ease;
+}
+
+/* The main card container holding the form, matching the empty-state card */
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px;
+    background-color: var(--bg-secondary);
+    border-radius: 16px; /* Matched to empty-restaurants-state */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); /* Softer shadow matching homepage */
+    position: relative;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Back to Home Button styling - matching the see-all-btn */
+.back-to-home-btn {
+    background: none;
+    border: none;
+    color: #00c2e8; /* Wolt blue accent */
+    font-size: 15px; /* Matched to see-all-btn */
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin-bottom: 24px;
+    transition: opacity 0.2s ease;
+}
+
+.back-to-home-btn:hover {
+    opacity: 0.8; /* Matched to see-all-btn hover */
+}
+
+/* Title styling - matching the section-title from homepage */
+.login-title {
+    text-align: center;
+    margin: 0 0 32px 0;
+    margin-top: 20px;
+    color: #00c2e8; /* Matched to section-title */
+    font-size: 26px; /* Matched to section-title */
+    font-weight: 800; /* Matched to section-title */
+    letter-spacing: -0.5px; /* Matched to section-title */
+}
+
+/* Form actions spacing and layout */
+.login-form-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Floating Switch Page Button at the top right */
+.switch-page-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    border: none;
+    color: #666666;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.switch-page-btn:hover {
+    color: #009DE0; 
+}
