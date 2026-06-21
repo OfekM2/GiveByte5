@@ -23,7 +23,7 @@ const getUserIdFromToken = (req) => {
 };
 
 // get all orders of a user
-const getAllOrders = (req, res) => {
+const getAllOrders = async (req, res) => {
     const userId = getUserIdFromToken(req);
     
     // Check if user is valid
@@ -31,18 +31,18 @@ const getAllOrders = (req, res) => {
         return res.status(401).json({ error: "Unauthorized: Invalid or missing token" });
     }
 
-    const user = orderService.getUserById(userId);
+    const user = await orderService.getUserById(userId);
     
     if (!user) {
         return res.status(404).json({ error: "User not found" });
     }
 
-    const orders = orderService.getOrdersOfUser(userId);
+    const orders = await orderService.getOrdersOfUser(userId);
     return res.status(200).json(orders);
 };
 
 // create a new order for a user
-const createOrder = (req, res) => {
+const createOrder = async (req, res) => {
     const userId = getUserIdFromToken(req);
     
     // Check if user is valid
@@ -62,25 +62,25 @@ const createOrder = (req, res) => {
     }
 
     const date = new Date().toISOString();
-    const newOrder = orderService.createOrder(userId, parseInt(restaurantId), date);
+    const newOrder = await orderService.createOrder(userId, restaurantId, date);
 
     if (!newOrder) {
         return res.status(400).json({ error: "Failed to create order" });
     }
 
     // Iterate over the items received from the client and add them to the order
-    items.forEach(item => {
+    for (const item of items) {
         for (let i = 0; i < item.quantity; i++) {
-            orderService.addOrderItem(userId, newOrder.id, item.productId, item.productName, item.price);
+            await orderService.addOrderItem(userId, newOrder.id, item.productId, item.productName, item.price);
         }
-    });
+    }
 
     res.setHeader('Location', `/api/orders/${newOrder.id}`);
     return res.status(201).send();
 };
 
 // get a specific order of a user
-const getOrder = (req, res) => {
+const getOrder = async (req, res) => {
     const userId = getUserIdFromToken(req);
 
     // Check if user is valid
@@ -88,9 +88,9 @@ const getOrder = (req, res) => {
         return res.status(401).json({ error: "Unauthorized: Invalid or missing token" });
     }
     
-    const orderId = parseInt(req.params.id);
+    const orderId = req.params.id;
 
-    const order = orderService.getOrderOfUser(userId, orderId);
+    const order = await orderService.getOrderOfUser(userId, orderId);
     
     if (!order) {
         return res.status(404).json({ error: "Order not found" });
@@ -100,7 +100,7 @@ const getOrder = (req, res) => {
 };
 
 // update an order by adding or deleting items
-const updateOrder = (req, res) => {
+const updateOrder = async (req, res) => {
     const userId = getUserIdFromToken(req);
 
     // Check if user is valid
@@ -108,9 +108,9 @@ const updateOrder = (req, res) => {
         return res.status(401).json({ error: "Unauthorized: Invalid or missing token" });
     }
     
-    const orderId = parseInt(req.params.id);
+    const orderId = req.params.id;
 
-    const order = orderService.getOrderOfUser(userId, orderId);
+    const order = await orderService.getOrderOfUser(userId, orderId);
     
     if (!order) {
         return res.status(404).json({ error: "Order not found" });
@@ -122,7 +122,7 @@ const updateOrder = (req, res) => {
         if (productId === undefined || !productName || price === undefined) {
             return res.status(400).json({ error: "Missing required fields for adding an item" });
         }
-        orderService.addOrderItem(userId, orderId, productId, productName, price);
+        await orderService.addOrderItem(userId, orderId, productId, productName, price);
         return res.status(204).send();
     } 
     
@@ -130,7 +130,7 @@ const updateOrder = (req, res) => {
         if (productId === undefined) {
             return res.status(400).json({ error: "Missing product ID for deletion" });
         }
-        orderService.deleteOrderItem(userId, orderId, productId);
+        await orderService.deleteOrderItem(userId, orderId, productId);
         return res.status(204).send();
     } 
     
@@ -138,7 +138,7 @@ const updateOrder = (req, res) => {
 };
 
 // delete an order of a user
-const deleteOrder = (req, res) => {
+const deleteOrder = async (req, res) => {
     const userId = getUserIdFromToken(req);
 
     // Check if user is valid
@@ -146,9 +146,9 @@ const deleteOrder = (req, res) => {
         return res.status(401).json({ error: "Unauthorized: Invalid or missing token" });
     }
     
-    const orderId = parseInt(req.params.id);
+    const orderId = req.params.id;
 
-    const isDeleted = orderService.deleteOrder(userId, orderId);
+    const isDeleted = await orderService.deleteOrder(userId, orderId);
     
     if (!isDeleted) {
         return res.status(404).json({ error: "Order not found or could not be deleted" });
