@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
+import { Colors } from '../constants/colors';
+import { FontSizes, FontWeights } from '../constants/typography';
 
 export default function FormInput({ label, value, onChangeText, placeholder, secureTextEntry, autoCapitalize }) {
   return (
@@ -10,7 +12,7 @@ export default function FormInput({ label, value, onChangeText, placeholder, sec
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#999"
+        placeholderTextColor={Colors.placeholder}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
       />
@@ -23,19 +25,19 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   label: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#333',
+    fontSize: FontSizes.medium,
+    fontWeight: FontWeights.semiBold,
+    color: Colors.textDark,
     marginBottom: 8,
   },
   input: {
-    backgroundColor: '#f8f9fa',
+    backgroundColor: Colors.inputBackground,
     borderWidth: 1,
-    borderColor: '#e1e1e1',
+    borderColor: Colors.inputBorder,
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    fontSize: 16,
-    color: '#333',
+    fontSize: FontSizes.body,
+    color: Colors.textDark,
   },
 });
