@@ -11,7 +11,7 @@ const isValidLocation = (location) => {
 };
 
 // create a new user
-const createUser = (req, res) => {
+const createUser = async (req, res) => {
     const { username, password, name, phoneNumber, email, address, image, role } = req.body;
     const requiredFields = [username, password, name, phoneNumber, email, address, image];
 
@@ -39,20 +39,20 @@ const createUser = (req, res) => {
         return res.status(400).json({ error: "Phone number must start with 05 and be exactly 10 digits long" });
     }
 
-    const existingUser = userService.getUserByUsername(username);
+    const existingUser = await userService.getUserByUsername(username);
     if (existingUser) {
         return res.status(409).json({ error: "Username already exists" });
     }
 
-    const newUser = userService.createUser(username, password, name, phoneNumber, email, address, image, role);
+    const newUser = await userService.createUser(username, password, name, phoneNumber, email, address, image, role);
 
     return res.status(201).json(newUser);
 };
 
 // get existing user's information by id
-const getUser = (req, res) => {
-    const userId = parseInt(req.params.id);
-    const user = userService.getUserById(userId);
+const getUser = async (req, res) => {
+    const userId = req.params.id;
+    const user = await userService.getUserById(userId);
 
     if (!user) {
         return res.status(404).json({ error: "User not found" });
@@ -62,14 +62,14 @@ const getUser = (req, res) => {
 }
 
 // verify user login credentials
-const login = (req, res) => {
+const login = async (req, res) => {
     const { username, password } = req.body;
 
     if (!username || !password) {
         return res.status(400).json({ error: "Missing username or password" });
     }
 
-    const user = userService.getUserByUsername(username);
+    const user = await userService.getUserByUsername(username);
     if (!user || user.password !== password) {
         return res.status(401).json({ error: "Invalid username or password" });
     }

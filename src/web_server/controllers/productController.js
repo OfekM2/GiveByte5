@@ -23,22 +23,22 @@ const getUserIdFromToken = (req) => {
     }
 };
 // get all products of a restaurant
-const getAllProducts = (req, res) => {
-    const id = parseInt(req.params.id);
-    const restaurant = productService.getRestaurantById(id);
+const getAllProducts = async (req, res) => {
+    const id = req.params.id;
+    const restaurant = await productService.getRestaurantById(id);
 
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
     }
 
-    const products = productService.getAllProducts(id);
+    const products = await productService.getAllProducts(id);
     return res.status(200).json(products);
 };
 
 // create a new product in a restaurant's menu
-const createProduct = (req, res) => {
-    const id = parseInt(req.params.id);
-    const restaurant = productService.getRestaurantById(id);
+const createProduct = async (req, res) => {
+    const id = req.params.id;
+    const restaurant = await productService.getRestaurantById(id);
 
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
@@ -51,7 +51,7 @@ const createProduct = (req, res) => {
         return res.status(400).json({ error: "Missing required fields" });
     }
 
-    const newProduct = productService.createProduct(id, name, type, price, description, image);
+    const newProduct = await productService.createProduct(id, name, type, price, description, image);
     
     res.setHeader('Location', `/api/restaurants/${id}/products/${newProduct.id}`);
     return res.status(201).send();
@@ -59,15 +59,15 @@ const createProduct = (req, res) => {
 
 // get a specific product from a restaurant and update TCP server
 const getProduct = async (req, res) => {
-    const id = parseInt(req.params.id);
-    const pId = parseInt(req.params.pId);
+    const id = req.params.id;
+    const pId = req.params.pId;
     
-    const restaurant = productService.getRestaurantById(id);
+    const restaurant = await productService.getRestaurantById(id);
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
     }
 
-    const product = productService.getProduct(id, pId);
+    const product = await productService.getProduct(id, pId);
     if (!product) {
         return res.status(404).json({ error: "Product not found" });
     }
@@ -85,37 +85,37 @@ const getProduct = async (req, res) => {
 };
 
 // update product's information
-const updateProduct = (req, res) => {
-    const id = parseInt(req.params.id);
-    const pId = parseInt(req.params.pId);
+const updateProduct = async (req, res) => {
+    const id = req.params.id;
+    const pId = req.params.pId;
 
-    const restaurant = productService.getRestaurantById(id);
+    const restaurant = await productService.getRestaurantById(id);
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
     }
 
-    const product = productService.getProduct(id, pId);
+    const product = await productService.getProduct(id, pId);
     if (!product) {
         return res.status(404).json({ error: "Product not found" });
     }
 
     const { name, type, price, description, image } = req.body;
-    productService.updateProduct(id, pId, name, type, price, description, image);
+    await productService.updateProduct(id, pId, name, type, price, description, image);
 
     return res.status(204).send();
 };
 
 // delete a product
-const deleteProduct = (req, res) => {
-    const id = parseInt(req.params.id);
-    const pId = parseInt(req.params.pId);
+const deleteProduct = async (req, res) => {
+    const id = req.params.id;
+    const pId = req.params.pId;
 
-    const restaurant = productService.getRestaurantById(id);
+    const restaurant = await productService.getRestaurantById(id);
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
     }
 
-    const isDeleted = productService.deleteProduct(id, pId);
+    const isDeleted = await productService.deleteProduct(id, pId);
     if (!isDeleted) {
         return res.status(404).json({ error: "Product not found" });
     }
@@ -140,10 +140,4 @@ const recordProductView = async (userId, productId) => {
     }
 };
 
-module.exports = { 
-    getAllProducts, 
-    createProduct, 
-    getProduct, 
-    updateProduct, 
-    deleteProduct 
-};
+module.exports = { getAllProducts, createProduct, getProduct, updateProduct, deleteProduct };

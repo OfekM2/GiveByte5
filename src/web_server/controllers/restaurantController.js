@@ -8,13 +8,13 @@ const isValidLocation = (location) => {
 };
 
 // get all restaurants
-const getAllRestaurants = (req, res) => {
-    const restaurants = restaurantService.getAllRestaurants();
+const getAllRestaurants = async (req, res) => {
+    const restaurants = await restaurantService.getAllRestaurants();
     return res.status(200).json(restaurants);
 };
 
 // create a new restaurant
-const createRestaurant = (req, res) => {
+const createRestaurant = async (req, res) => {
     // Add the new fields to the destructuring
     const { name, address, phoneNumber, description, category, rating, deliveryFee, image } = req.body;
     const requiredFields = [name, address, phoneNumber, description];
@@ -28,7 +28,7 @@ const createRestaurant = (req, res) => {
     }
 
     // Pass the new fields to the service
-    const newRestaurant = restaurantService.createRestaurant(name, address, phoneNumber, description, category, rating, deliveryFee, image);
+    const newRestaurant = await restaurantService.createRestaurant(name, address, phoneNumber, description, category, rating, deliveryFee, image);
 
     res.setHeader('Location', `/api/restaurants/${newRestaurant.id}`);
     return res.status(201).send();
@@ -36,9 +36,9 @@ const createRestaurant = (req, res) => {
 
 
 // get a restaurant by id
-const getRestaurant = (req, res) => {
-    const id = parseInt(req.params.id);
-    const restaurant = restaurantService.getRestaurantById(id);
+const getRestaurant = async (req, res) => {
+    const id = req.params.id;
+    const restaurant = await restaurantService.getRestaurantById(id);
 
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
@@ -48,9 +48,9 @@ const getRestaurant = (req, res) => {
 };
 
 // update restaurant's information
-const updateRestaurant = (req, res) => {
-    const id = parseInt(req.params.id);
-    const restaurant = restaurantService.getRestaurantById(id);
+const updateRestaurant = async (req, res) => {
+    const id = req.params.id;
+    const restaurant = await restaurantService.getRestaurantById(id);
 
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
@@ -62,21 +62,21 @@ const updateRestaurant = (req, res) => {
         return res.status(400).json({ error: "Address must include x and y coordinates" });
     }
 
-    restaurantService.updateRestaurant(id, name, address, phoneNumber, description);
+    await restaurantService.updateRestaurant(id, name, address, phoneNumber, description);
     
     return res.status(204).send();
 };
 
 // delete a restaurant
-const deleteRestaurant = (req, res) => {
-    const id = parseInt(req.params.id);
-    const restaurant = restaurantService.getRestaurantById(id);
+const deleteRestaurant = async (req, res) => {
+    const id = req.params.id;
+    const restaurant = await restaurantService.getRestaurantById(id);
 
     if (!restaurant) {
         return res.status(404).json({ error: "Restaurant not found" });
     }
 
-    restaurantService.deleteRestaurant(id);
+    await restaurantService.deleteRestaurant(id);
     return res.status(204).send();
 };
 
