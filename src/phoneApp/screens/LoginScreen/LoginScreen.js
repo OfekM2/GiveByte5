@@ -10,8 +10,15 @@ export default function LoginScreen({ navigation }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleLogin = () => {
-    login(username, password);
+  const handleLogin = async () => {
+    try {
+      const response = await login(username, password);
+      if (response && response.success) {
+        navigation.replace('Home');
+      }
+    } catch (error) {
+      console.log('Login failed:', error);
+    }
   };
 
   return (

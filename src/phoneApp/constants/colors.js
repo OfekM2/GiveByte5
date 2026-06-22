@@ -1,6 +1,5 @@
 /**
- * Centralized color palette for the GiveByte app.
- * Import from here instead of hardcoding hex values in components.
+ * Centralized color palette for the app.
  */
 
 export const Colors = {
@@ -18,4 +17,11 @@ export const Colors = {
 
   // Borders
   inputBorder: '#e1e1e1',
+
+  // HomeScreen
+  searchBackground: '#f5f5f5',
+  cardShadow: 'rgba(0, 0, 0, 0.08)',
+  ratingGold: '#ff9800',
+  tabInactive: '#999999',
+  floatingButton: '#1a1a1a',
 };
