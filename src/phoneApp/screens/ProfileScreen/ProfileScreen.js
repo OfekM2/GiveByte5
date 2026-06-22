@@ -1,10 +1,52 @@
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, SafeAreaView, TouchableOpacity, ScrollView, Image, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
-import { FontWeights } from '../../constants/typography';
+import { fetchUserProfile, logout } from '../../services/api';
+import { styles } from './ProfileScreen.styles';
 
 export default function ProfileScreen({ navigation }) {
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function loadProfile() {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const data = await fetchUserProfile();
+        setUser(data);
+      } catch (err) {
+        console.error('Failed to load profile:', err);
+        setError(err.message || 'Could not load profile');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadProfile();
+  }, []);
+
+  const handleLogout = () => {
+    logout();
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'Login' }],
+    });
+  };
+
+  const getRoleBadgeStyle = (role) => {
+    return role === 'admin' 
+      ? [styles.badgeContainer, styles.badgeAdmin] 
+      : [styles.badgeContainer, styles.badgeCustomer];
+  };
+
+  const getRoleTextStyle = (role) => {
+    return role === 'admin'
+      ? [styles.badgeText, styles.badgeTextAdmin]
+      : [styles.badgeText, styles.badgeTextCustomer];
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Navigation Header */}
@@ -13,56 +55,94 @@ export default function ProfileScreen({ navigation }) {
           <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Profile</Text>
-        <View style={{ width: 24 }} /> {/* visual spacer to balance back button */}
+        <View style={{ width: 36 }} /> {/* visual spacer to balance back button */}
       </View>
 
-      <View style={styles.content}>
-        <Ionicons name="person-outline" size={56} color={Colors.primary} />
-        <Text style={styles.title}>Profile</Text>
-        <Text style={styles.subtitle}>Your profile details will appear here</Text>
-      </View>
+      {/* Loading State */}
+      {isLoading && (
+        <View style={styles.centeredState}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+        </View>
+      )}
+
+      {/* Error State */}
+      {!isLoading && error && (
+        <View style={styles.centeredState}>
+          <Ionicons name="alert-circle-outline" size={48} color="#ef4444" />
+          <Text style={styles.errorText}>{error}</Text>
+        </View>
+      )}
+
+      {/* Profile Details */}
+      {!isLoading && !error && user && (
+        <ScrollView style={styles.scrollContainer} contentContainerStyle={styles.scrollContent}>
+          <View style={styles.profileCard}>
+            {/* Avatar */}
+            <View style={styles.avatarContainer}>
+              <Image
+                source={{ uri: user.image || 'https://api.dicebear.com/7.x/avataaars/svg?seed=placeholder' }}
+                style={styles.avatar}
+                resizeMode="cover"
+              />
+            </View>
+
+            {/* Name and Username */}
+            <Text style={styles.name}>{user.name}</Text>
+            <Text style={styles.username}>@{user.username}</Text>
+
+            {/* Role Badge */}
+            <View style={getRoleBadgeStyle(user.role)}>
+              <Text style={getRoleTextStyle(user.role)}>{user.role || 'customer'}</Text>
+            </View>
+
+            <View style={styles.divider} />
+
+            {/* User Details Section */}
+            <View style={styles.infoSection}>
+              {/* Email */}
+              <View style={styles.infoRow}>
+                <View style={styles.infoIcon}>
+                  <Ionicons name="mail-outline" size={20} color={Colors.primary} />
+                </View>
+                <View style={styles.infoTextContainer}>
+                  <Text style={styles.infoLabel}>Email Address</Text>
+                  <Text style={styles.infoValue}>{user.email}</Text>
+                </View>
+              </View>
+
+              {/* Phone */}
+              <View style={styles.infoRow}>
+                <View style={styles.infoIcon}>
+                  <Ionicons name="call-outline" size={20} color={Colors.primary} />
+                </View>
+                <View style={styles.infoTextContainer}>
+                  <Text style={styles.infoLabel}>Phone Number</Text>
+                  <Text style={styles.infoValue}>{user.phoneNumber}</Text>
+                </View>
+              </View>
+
+              {/* Address (Coordinates) */}
+              <View style={styles.infoRow}>
+                <View style={styles.infoIcon}>
+                  <Ionicons name="location-outline" size={20} color={Colors.primary} />
+                </View>
+                <View style={styles.infoTextContainer}>
+                  <Text style={styles.infoLabel}>Delivery Location Coordinates</Text>
+                  <Text style={styles.infoValue}>
+                    {user.address ? `X: ${user.address.x}, Y: ${user.address.y}` : 'Not set'}
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Log Out Button */}
+          <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+            <Ionicons name="log-out-outline" size={20} color="#ef4444" style={styles.logoutIcon} />
+            <Text style={styles.logoutText}>Sign Out</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.white,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-  },
-  backButton: {
-    padding: 4,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: FontWeights.bold,
-    color: Colors.textDark,
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 24,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: FontWeights.extraBold,
-    color: Colors.textDark,
-    marginTop: 16,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: Colors.textSecondary,
-    marginTop: 8,
-  },
-});
-
