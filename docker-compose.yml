@@ -5,7 +5,7 @@ services:
     build: 
       context: .
       dockerfile: Dockerfile
-    # Passes the port argument to the GiveByte C++ server
+    # Passes the port argument to the C++ server
     command: ["${TCP_PORT:-8080}"]
     volumes:
       # Maps the data directory so database.txt is preserved correctly

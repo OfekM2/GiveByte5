@@ -1,16 +1,28 @@
-import React from 'react';
-import { View, Text, ScrollView, FlatList, TouchableOpacity, SafeAreaView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, ScrollView, FlatList, TouchableOpacity, SafeAreaView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { homeStyles } from './HomeScreen.styles';
 import SearchBar from '../../components/SearchBar';
 import CategoryCarousel from '../../components/CategoryCarousel';
 import RestaurantCard from '../../components/RestaurantCard';
-import { categories, dummyRestaurants } from '../../constants/dummyData';
+import { categories } from '../../constants/dummyData';
 import { Colors } from '../../constants/colors';
+import { loadRestaurants, filterByCategory, toggleCategory } from '../../utils/restaurantUtils';
 
 export default function HomeScreen({ navigation }) {
+  const [restaurants, setRestaurants] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    loadRestaurants(setRestaurants, setError, setIsLoading);
+  }, []);
+
+  const filteredRestaurants = filterByCategory(restaurants, selectedCategory);
+
   const handleCategoryPress = (categoryName) => {
-    console.log('Category tapped:', categoryName);
+    setSelectedCategory(toggleCategory(categoryName, selectedCategory));
   };
 
   const handleRestaurantPress = (restaurant) => {
@@ -28,7 +40,6 @@ export default function HomeScreen({ navigation }) {
   const renderRestaurantCard = ({ item }) => (
     <RestaurantCard
       restaurant={item}
-      distance={5 + Math.random() * 10} // Placeholder distance
       onPress={handleRestaurantPress}
     />
   );
@@ -61,27 +72,58 @@ export default function HomeScreen({ navigation }) {
           <CategoryCarousel
             categories={categories}
             onSelectCategory={handleCategoryPress}
+            selectedCategory={selectedCategory}
           />
         </View>
 
         {/* ── Nearby Restaurants ── */}
         <View style={homeStyles.sectionHeader}>
-          <Text style={homeStyles.sectionTitle}>Nearby Restaurants</Text>
-          <TouchableOpacity>
-            <Text style={homeStyles.seeAllText}>More</Text>
-          </TouchableOpacity>
+          <Text style={homeStyles.sectionTitle}>
+            {selectedCategory ? `${selectedCategory} Restaurants` : 'Nearby Restaurants'}
+          </Text>
+          {selectedCategory && (
+            <TouchableOpacity onPress={() => setSelectedCategory(null)}>
+              <Text style={homeStyles.seeAllText}>See all</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
-        <FlatList
-          data={dummyRestaurants}
-          renderItem={renderRestaurantCard}
-          keyExtractor={(item) => item.id}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={homeStyles.restaurantList}
-          scrollEnabled={true}
-          nestedScrollEnabled={true}
-        />
+        {/* Loading state */}
+        {isLoading && (
+          <View style={homeStyles.centeredState}>
+            <ActivityIndicator size="large" color={Colors.primary} />
+          </View>
+        )}
+
+        {/* Error state */}
+        {!isLoading && error && (
+          <View style={homeStyles.centeredState}>
+            <Ionicons name="cloud-offline-outline" size={48} color={Colors.textSecondary} />
+            <Text style={homeStyles.stateText}>Could not load restaurants</Text>
+          </View>
+        )}
+
+        {/* Empty state */}
+        {!isLoading && !error && filteredRestaurants.length === 0 && (
+          <View style={homeStyles.centeredState}>
+            <Text style={homeStyles.stateEmoji}>🛵</Text>
+            <Text style={homeStyles.stateText}>No restaurants found</Text>
+          </View>
+        )}
+
+        {/* Restaurant list */}
+        {!isLoading && !error && filteredRestaurants.length > 0 && (
+          <FlatList
+            data={filteredRestaurants}
+            renderItem={renderRestaurantCard}
+            keyExtractor={(item) => item._id}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={homeStyles.restaurantList}
+            scrollEnabled={true}
+            nestedScrollEnabled={true}
+          />
+        )}
       </ScrollView>
 
       {/* ── Floating Bottom Bar ── */}
@@ -97,3 +139,4 @@ export default function HomeScreen({ navigation }) {
     </SafeAreaView>
   );
 }
+

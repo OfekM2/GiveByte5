@@ -1,7 +1,7 @@
 /**
- * Hardcoded data for the HomeScreen design phase.
- * Object shapes match the web client API responses so swapping
- * to real data later requires changing only the import source.
+ * Hardcoded data for the app UI.
+ * Categories are kept here since the backend doesn't serve a category list.
+ * Restaurant data is now fetched from the API.
  */
 
 export const categories = [
@@ -22,50 +22,3 @@ export const categories = [
   { id: '15', name: 'BBQ', emoji: '🔥' },
 ];
 
-export const dummyRestaurants = [
-  {
-    id: '1',
-    name: 'Bella Pasta',
-    category: 'Italian',
-    rating: 4.7,
-    deliveryFee: 0,
-    image: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=400&h=250&fit=crop',
-    address: { lat: 32.08, lon: 34.78 },
-  },
-  {
-    id: '2',
-    name: 'Tokyo Roll',
-    category: 'Sushi',
-    rating: 4.5,
-    deliveryFee: 5,
-    image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=250&fit=crop',
-    address: { lat: 32.07, lon: 34.77 },
-  },
-  {
-    id: '3',
-    name: 'The Burger Joint',
-    category: 'Burger',
-    rating: 4.8,
-    deliveryFee: 0,
-    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=250&fit=crop',
-    address: { lat: 32.09, lon: 34.79 },
-  },
-  {
-    id: '4',
-    name: 'Dragon Wok',
-    category: 'Chinese',
-    rating: 4.3,
-    deliveryFee: 8,
-    image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=250&fit=crop',
-    address: { lat: 32.06, lon: 34.76 },
-  },
-  {
-    id: '5',
-    name: 'El Fuego BBQ',
-    category: 'BBQ',
-    rating: 4.6,
-    deliveryFee: 0,
-    image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&h=250&fit=crop',
-    address: { lat: 32.10, lon: 34.80 },
-  },
-];
