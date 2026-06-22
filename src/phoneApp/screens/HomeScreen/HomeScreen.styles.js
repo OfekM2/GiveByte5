@@ -105,4 +105,69 @@ export const homeStyles = StyleSheet.create({
   stateEmoji: {
     fontSize: 48,
   },
+  
+  // ── Search Results ──
+  searchResultsContainer: {
+    marginTop: 16,
+  },
+  searchResultsTitle: {
+    fontSize: 16,
+    fontWeight: FontWeights.semiBold,
+    color: Colors.textSecondary,
+    marginBottom: 16,
+    paddingHorizontal: 16,
+  },
+  searchSection: {
+    marginBottom: 24,
+  },
+  searchSectionTitle: {
+    fontSize: 18,
+    fontWeight: FontWeights.bold,
+    color: Colors.textDark,
+    marginBottom: 12,
+    paddingHorizontal: 16,
+  },
+  productItem: {
+    flexDirection: 'row',
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 12,
+    marginHorizontal: 16,
+    borderWidth: 1,
+    borderColor: '#f0f0f0',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    elevation: 1,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+  },
+  productInfo: {
+    flex: 1,
+    marginRight: 12,
+  },
+  productName: {
+    fontSize: 16,
+    fontWeight: FontWeights.bold,
+    color: Colors.textDark,
+    marginBottom: 4,
+  },
+  productDescription: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+    marginBottom: 6,
+  },
+  productPrice: {
+    fontSize: 14,
+    fontWeight: FontWeights.semiBold,
+    color: Colors.primary,
+  },
+  productImage: {
+    width: 70,
+    height: 70,
+    borderRadius: 8,
+    backgroundColor: '#f5f5f5',
+  },
 });

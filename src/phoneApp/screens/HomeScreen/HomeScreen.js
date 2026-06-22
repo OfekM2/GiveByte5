@@ -1,25 +1,28 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, FlatList, TouchableOpacity, SafeAreaView, ActivityIndicator } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
 import { homeStyles } from './HomeScreen.styles';
-import SearchBar from '../../components/SearchBar';
-import CategoryCarousel from '../../components/CategoryCarousel';
-import RestaurantCard from '../../components/RestaurantCard';
 import { categories } from '../../constants/dummyData';
-import { Colors } from '../../constants/colors';
-import { loadRestaurants, filterByCategory, toggleCategory } from '../../utils/restaurantUtils';
+import { loadRestaurants, toggleCategory } from '../../utils/restaurantUtils';
+import { searchDatabase } from '../../services/api';
+
+// Subcomponents
+import HomeHeader from '../../components/HomeHeader';
+import HomeBottomBar from '../../components/HomeBottomBar';
+import DefaultHomeFeed from '../../components/DefaultHomeFeed';
+import SearchResults from '../../components/SearchResults';
 
 export default function HomeScreen({ navigation }) {
   const [restaurants, setRestaurants] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState({ restaurants: [], products: [] });
+  const [isSearching, setIsSearching] = useState(false);
 
   useEffect(() => {
     loadRestaurants(setRestaurants, setError, setIsLoading);
   }, []);
-
-  const filteredRestaurants = filterByCategory(restaurants, selectedCategory);
 
   const handleCategoryPress = (categoryName) => {
     setSelectedCategory(toggleCategory(categoryName, selectedCategory));
@@ -29,114 +32,69 @@ export default function HomeScreen({ navigation }) {
     console.log('Restaurant tapped:', restaurant.name);
   };
 
-  const handleSearchPress = () => {
-    console.log('Search tapped');
+  const handleSearchChange = async (text) => {
+    setSearchQuery(text);
+    if (text.trim().length >= 2) {
+      try {
+        setIsSearching(true);
+        const results = await searchDatabase(text.trim());
+        setSearchResults(results);
+      } catch (err) {
+        console.error('Search failed:', err);
+      } finally {
+        setIsSearching(false);
+      }
+    } else {
+      setSearchResults({ restaurants: [], products: [] });
+    }
   };
 
-  const handleOrdersPress = () => {
-    navigation.navigate('Orders');
-  };
-
-  const renderRestaurantCard = ({ item }) => (
-    <RestaurantCard
-      restaurant={item}
-      onPress={handleRestaurantPress}
-    />
-  );
+  const isSearchActive = searchQuery.trim().length >= 2;
 
   return (
     <SafeAreaView style={homeStyles.container}>
-      {/* Scrollable content */}
-      <ScrollView
-        style={homeStyles.container}
-        contentContainerStyle={homeStyles.scrollContent}
-        showsVerticalScrollIndicator={false}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
       >
-        {/* ── Header ── */}
-        <View style={homeStyles.header}>
-          <View style={homeStyles.headerLeft}>
-            <Ionicons name="notifications-outline" size={24} color={Colors.textDark} />
-          </View>
-          <TouchableOpacity style={homeStyles.headerLeft}>
-            <Ionicons name="location-outline" size={18} color={Colors.textDark} />
-            <Text style={homeStyles.locationText}>My Location</Text>
-            <Ionicons name="chevron-down" size={16} color={Colors.textDark} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
-            <View style={homeStyles.avatar} />
-          </TouchableOpacity>
-        </View>
+        <ScrollView
+          style={homeStyles.container}
+          contentContainerStyle={homeStyles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Header */}
+          <HomeHeader onProfilePress={() => navigation.navigate('Profile')} />
 
-        {/* ── Categories Carousel ── */}
-        <View style={homeStyles.categoriesSection}>
-          <CategoryCarousel
-            categories={categories}
-            onSelectCategory={handleCategoryPress}
-            selectedCategory={selectedCategory}
-          />
-        </View>
-
-        {/* ── Nearby Restaurants ── */}
-        <View style={homeStyles.sectionHeader}>
-          <Text style={homeStyles.sectionTitle}>
-            {selectedCategory ? `${selectedCategory} Restaurants` : 'Nearby Restaurants'}
-          </Text>
-          {selectedCategory && (
-            <TouchableOpacity onPress={() => setSelectedCategory(null)}>
-              <Text style={homeStyles.seeAllText}>See all</Text>
-            </TouchableOpacity>
+          {/* Conditional feed rendering */}
+          {isSearchActive ? (
+            <SearchResults
+              query={searchQuery}
+              results={searchResults}
+              isSearching={isSearching}
+              onRestaurantPress={handleRestaurantPress}
+            />
+          ) : (
+            <DefaultHomeFeed
+              categories={categories}
+              selectedCategory={selectedCategory}
+              restaurants={restaurants}
+              isLoading={isLoading}
+              error={error}
+              onSelectCategory={handleCategoryPress}
+              onRestaurantPress={handleRestaurantPress}
+              onClearCategory={() => setSelectedCategory(null)}
+            />
           )}
-        </View>
+        </ScrollView>
 
-        {/* Loading state */}
-        {isLoading && (
-          <View style={homeStyles.centeredState}>
-            <ActivityIndicator size="large" color={Colors.primary} />
-          </View>
-        )}
-
-        {/* Error state */}
-        {!isLoading && error && (
-          <View style={homeStyles.centeredState}>
-            <Ionicons name="cloud-offline-outline" size={48} color={Colors.textSecondary} />
-            <Text style={homeStyles.stateText}>Could not load restaurants</Text>
-          </View>
-        )}
-
-        {/* Empty state */}
-        {!isLoading && !error && filteredRestaurants.length === 0 && (
-          <View style={homeStyles.centeredState}>
-            <Text style={homeStyles.stateEmoji}>🛵</Text>
-            <Text style={homeStyles.stateText}>No restaurants found</Text>
-          </View>
-        )}
-
-        {/* Restaurant list */}
-        {!isLoading && !error && filteredRestaurants.length > 0 && (
-          <FlatList
-            data={filteredRestaurants}
-            renderItem={renderRestaurantCard}
-            keyExtractor={(item) => item._id}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={homeStyles.restaurantList}
-            scrollEnabled={true}
-            nestedScrollEnabled={true}
-          />
-        )}
-      </ScrollView>
-
-      {/* ── Floating Bottom Bar ── */}
-      <View style={homeStyles.floatingBar}>
-        <TouchableOpacity style={homeStyles.ordersButton} onPress={handleOrdersPress}>
-          <Ionicons name="basket-outline" size={22} color={Colors.white} />
-        </TouchableOpacity>
-        <SearchBar
-          placeholder="Search"
-          onChangeText={handleSearchPress}
+        {/* Bottom Floating bar containing orders button and search bar */}
+        <HomeBottomBar
+          searchQuery={searchQuery}
+          onSearchChange={handleSearchChange}
+          onOrdersPress={() => navigation.navigate('Orders')}
         />
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
-

@@ -1,21 +1,37 @@
 import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
 /**
  * API service layer for communicating with the GiveByte backend.
  * All network requests should go through this module.
  */
 
-// Dynamically extract the host IP address from the Expo configuration.
+// Dynamically extract the host IP address from the Expo configuration or linking URI.
 // This allows the app to communicate with the local backend (port 3000)
 // on both physical devices and emulators/simulators.
 const getApiBaseUrl = () => {
-  const hostUri = Constants.expoConfig?.hostUri;
+  let hostUri = Constants.expoConfig?.hostUri;
+  
+  // Fallback to linkingUri (standard in Expo SDK 54 for deep linking/bundling addresses)
+  if (!hostUri && Constants.linkingUri) {
+    const match = Constants.linkingUri.match(/^(?:exp|https?):\/\/([^:/]+)/);
+    if (match && match[1]) {
+      hostUri = match[1];
+    }
+  }
+
   if (hostUri) {
-    const ip = hostUri.split(':')[0];
+    let ip = hostUri.split(':')[0];
+    
+    // Resolve Android Emulator localhost loopback
+    if ((ip === 'localhost' || ip === '127.0.0.1') && Platform.OS === 'android') {
+      ip = '10.0.2.2';
+    }
     return `http://${ip}:3000`;
   }
-  // Fallback to localhost if hostUri is not available
-  return 'http://localhost:3000';
+  
+  // Fallback for emulator localhost or android loopback
+  return Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
 };
 
 const API_BASE_URL = getApiBaseUrl();
@@ -124,6 +140,19 @@ export async function fetchRestaurants() {
   const response = await fetch(`${API_BASE_URL}/api/restaurants`);
   if (!response.ok) {
     throw new Error('Failed to fetch restaurants');
+  }
+  return response.json();
+}
+
+/**
+ * Search restaurants and products by a search query string.
+ * @param {string} query The search query string
+ * @returns {Promise<object>} Search results { restaurants, products }
+ */
+export async function searchDatabase(query) {
+  const response = await fetch(`${API_BASE_URL}/api/search/${encodeURIComponent(query)}`);
+  if (!response.ok) {
+    throw new Error('Failed to perform search');
   }
   return response.json();
 }
