@@ -9,15 +9,18 @@ import { Colors } from '../../constants/colors';
 export default function LoginScreen({ navigation }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState(null);
 
   const handleLogin = async () => {
     try {
+      setError(null);
       const response = await login(username, password);
       if (response && response.success) {
         navigation.replace('Home');
       }
-    } catch (error) {
-      console.log('Login failed:', error);
+    } catch (err) {
+      console.log('Login failed:', err);
+      setError(err.message || 'Login failed. Please try again.');
     }
   };
 
@@ -56,6 +59,8 @@ export default function LoginScreen({ navigation }) {
             secureTextEntry={true}
             autoCapitalize="none"
           />
+
+          {error && <Text style={loginStyles.errorText}>{error}</Text>}
 
           <PrimaryButton title="Sign In" onPress={handleLogin} />
         </View>

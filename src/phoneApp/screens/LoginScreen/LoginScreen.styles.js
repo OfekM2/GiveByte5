@@ -41,4 +41,11 @@ export const loginStyles = StyleSheet.create({
     fontWeight: FontWeights.extraBold,
     letterSpacing: -0.5,
   },
+  errorText: {
+    color: '#ff4d4f',
+    fontSize: FontSizes.small,
+    fontWeight: FontWeights.medium,
+    marginBottom: 16,
+    textAlign: 'center',
+  },
 });
