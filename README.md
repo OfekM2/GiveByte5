@@ -51,3 +51,19 @@ Run the app using Docker:
 Run using the following command in your terminal:
 ```bash
 docker compose up --build
+```
+
+### Seed the Database
+
+After `docker compose up`, the database is empty. To populate it with sample data (users, restaurants, and menu items), run:
+
+```bash
+cd src/web_server
+npm run seed
+```
+
+This inserts sample restaurants, products, and two test users:
+| Role | Username | Password |
+|------|----------|----------|
+| Customer | `john` | `John1234` |
+| Admin | `admin` | `Admin1234` |

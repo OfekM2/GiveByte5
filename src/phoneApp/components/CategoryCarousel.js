@@ -8,19 +8,25 @@ import { FontSizes, FontWeights } from '../constants/typography';
  * Each category is a square card with an emoji and a label.
  * Uses FlatList for lazy rendering with many categories.
  */
-export default function CategoryCarousel({ categories, onSelectCategory }) {
-  const renderItem = ({ item }) => (
-    <TouchableOpacity
-      style={styles.categoryItem}
-      onPress={() => onSelectCategory?.(item.name)}
-      activeOpacity={0.7}
-    >
-      <View style={styles.emojiBox}>
-        <Text style={styles.emoji}>{item.emoji}</Text>
-      </View>
-      <Text style={styles.label} numberOfLines={1}>{item.name}</Text>
-    </TouchableOpacity>
-  );
+export default function CategoryCarousel({ categories, onSelectCategory, selectedCategory }) {
+  const renderItem = ({ item }) => {
+    const isSelected = item.name === selectedCategory;
+
+    return (
+      <TouchableOpacity
+        style={styles.categoryItem}
+        onPress={() => onSelectCategory?.(item.name)}
+        activeOpacity={0.7}
+      >
+        <View style={[styles.emojiBox, isSelected && styles.emojiBoxSelected]}>
+          <Text style={styles.emoji}>{item.emoji}</Text>
+        </View>
+        <Text style={[styles.label, isSelected && styles.labelSelected]} numberOfLines={1}>
+          {item.name}
+        </Text>
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <FlatList
@@ -52,6 +58,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 6,
   },
+  emojiBoxSelected: {
+    backgroundColor: Colors.primary,
+  },
   emoji: {
     fontSize: 32,
   },
@@ -60,5 +69,9 @@ const styles = StyleSheet.create({
     fontWeight: FontWeights.semiBold,
     color: Colors.textDark,
     textAlign: 'center',
+  },
+  labelSelected: {
+    color: Colors.primary,
+    fontWeight: FontWeights.bold,
   },
 });

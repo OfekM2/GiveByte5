@@ -90,4 +90,19 @@ export const homeStyles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 5,
   },
+
+  // ── Loading / Error / Empty States ──
+  centeredState: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+  },
+  stateText: {
+    fontSize: FontSizes.body,
+    color: Colors.textSecondary,
+    marginTop: 12,
+  },
+  stateEmoji: {
+    fontSize: 48,
+  },
 });
