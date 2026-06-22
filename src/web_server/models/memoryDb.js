@@ -160,11 +160,11 @@ class MemoryDb {
             return null;
         }
 
-        return Order.find({ userId });
+        return Order.find({ userId }).populate('restaurantId');
     }
 
     async getOrderOfUser(userId, orderId) {
-        return Order.findOne({ _id: orderId, userId });
+        return Order.findOne({ _id: orderId, userId }).populate('restaurantId');
     }
 
     async addOrderItem(userId, orderId, productId, productName, price) {

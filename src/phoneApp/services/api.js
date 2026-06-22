@@ -156,3 +156,24 @@ export async function searchDatabase(query) {
   }
   return response.json();
 }
+
+/**
+ * Fetch the currently logged-in user's order history.
+ */
+export async function fetchUserOrders() {
+  if (!currentUser || !currentUser.id) {
+    throw new Error('No user is currently logged in');
+  }
+
+  const headers = {};
+  if (currentToken) {
+    headers['Authorization'] = `Bearer ${currentToken}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/orders`, { headers });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to fetch orders');
+  }
+  return response.json();
+}
