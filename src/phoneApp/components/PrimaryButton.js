@@ -1,5 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { Colors } from '../constants/colors';
+import { FontSizes, FontWeights } from '../constants/typography';
 
 export default function PrimaryButton({ title, onPress }) {
   return (
@@ -11,15 +13,15 @@ export default function PrimaryButton({ title, onPress }) {
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: '#00c2e8',
+    backgroundColor: Colors.primary,
     borderRadius: 8,
     paddingVertical: 16,
     alignItems: 'center',
     marginTop: 20,
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: '700',
+    color: Colors.white,
+    fontSize: FontSizes.large,
+    fontWeight: FontWeights.bold,
   },
 });

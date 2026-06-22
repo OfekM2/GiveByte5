@@ -1,9 +1,11 @@
 import { StyleSheet } from 'react-native';
+import { Colors } from '../../constants/colors';
+import { FontSizes, FontWeights } from '../../constants/typography';
 
 export const loginStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: Colors.white,
     paddingHorizontal: 24,
     paddingTop: 16,
   },
@@ -21,9 +23,9 @@ export const loginStyles = StyleSheet.create({
     padding: 8,
   },
   switchPageText: {
-    color: '#666666',
-    fontSize: 14,
-    fontWeight: '600',
+    color: Colors.textSecondary,
+    fontSize: FontSizes.small,
+    fontWeight: FontWeights.semiBold,
   },
   formContainer: {
     flex: 1,
@@ -34,9 +36,9 @@ export const loginStyles = StyleSheet.create({
   title: {
     textAlign: 'center',
     marginBottom: 40,
-    color: '#00c2e8',
-    fontSize: 32,
-    fontWeight: '800',
+    color: Colors.primary,
+    fontSize: FontSizes.title,
+    fontWeight: FontWeights.extraBold,
     letterSpacing: -0.5,
   },
 });

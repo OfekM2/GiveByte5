@@ -1,25 +1,26 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Image, SafeAreaView } from 'react-native';
-import { loginStyles } from '../styles/LoginStyles';
-import FormInput from '../components/FormInput';
-import PrimaryButton from '../components/PrimaryButton';
+import { loginStyles } from './LoginScreen.styles';
+import FormInput from '../../components/FormInput';
+import PrimaryButton from '../../components/PrimaryButton';
+import { login } from '../../services/api';
+import { Colors } from '../../constants/colors';
 
-export default function LoginTab({ navigation }) {
+export default function LoginScreen({ navigation }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    // Basic stub for login action
-    console.log("Login tapped with", username);
+    login(username, password);
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#ffffff' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <View style={loginStyles.container}>
         {/* Top Header */}
         <View style={loginStyles.header}>
           <Image 
-            source={require('../assets/logo_cyan.png')} 
+            source={require('../../assets/images/logo_cyan.png')} 
             style={loginStyles.logo} 
             resizeMode="contain" 
           />
