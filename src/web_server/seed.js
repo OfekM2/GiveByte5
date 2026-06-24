@@ -12,6 +12,7 @@ const mongoose = require('mongoose');
 const User = require('./models/User');
 const Restaurant = require('./models/Restaurant');
 const Product = require('./models/Product');
+const Order = require('./models/Order');
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/givebyte';
 
@@ -151,6 +152,7 @@ async function seed() {
   await User.deleteMany({});
   await Restaurant.deleteMany({});
   await Product.deleteMany({});
+  await Order.deleteMany({});
 
   console.log('Cleared existing data.');
 
@@ -172,7 +174,33 @@ async function seed() {
       productCount += withId.length;
     }
   }
-  console.log(`Inserted ${productCount} products.\n`);
+  console.log(`Inserted ${productCount} products.`);
+
+  // Insert a sample order for 'john' from 'Bella Pasta'
+  const john = createdUsers.find(u => u.username === 'john');
+  const bellaPasta = createdRestaurants.find(r => r.name === 'Bella Pasta');
+  if (john && bellaPasta) {
+    const pastaProducts = await Product.find({ restaurantId: bellaPasta._id });
+    if (pastaProducts.length > 0) {
+      const orderItems = pastaProducts.slice(0, 2).map(p => ({
+        productId: p._id,
+        productName: p.name,
+        quantity: 1,
+        productPrice: p.price,
+        itemPrice: p.price
+      }));
+      const totalPrice = orderItems.reduce((sum, item) => sum + item.itemPrice, 0) + (bellaPasta.deliveryFee || 0);
+
+      await Order.create({
+        userId: john._id,
+        restaurantId: bellaPasta._id,
+        date: new Date().toISOString(),
+        items: orderItems,
+        totalPrice: totalPrice
+      });
+      console.log("Inserted 1 sample order for 'john'.\n");
+    }
+  }
 
   // Summary
   console.log('── Seed Complete ──');

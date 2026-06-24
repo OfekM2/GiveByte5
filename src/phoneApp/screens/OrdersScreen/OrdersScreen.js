@@ -1,10 +1,92 @@
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ActivityIndicator, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
-import { FontWeights } from '../../constants/typography';
+import { fetchUserOrders } from '../../services/api';
+import { styles } from './OrdersScreen.styles';
 
 export default function OrdersScreen({ navigation }) {
+  const [orders, setOrders] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function loadOrders() {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const data = await fetchUserOrders();
+        // Sort orders by date descending (latest first)
+        const sorted = (data || []).sort((a, b) => new Date(b.date) - new Date(a.date));
+        setOrders(sorted);
+      } catch (err) {
+        console.error('Failed to load orders:', err);
+        setError(err.message || 'Could not load your orders');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadOrders();
+  }, []);
+
+  const formatDate = (isoString) => {
+    if (!isoString) return '';
+    try {
+      const date = new Date(isoString);
+      // Format as "YYYY-MM-DD HH:MM"
+      const yyyy = date.getFullYear();
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const dd = String(date.getDate()).padStart(2, '0');
+      const hh = String(date.getHours()).padStart(2, '0');
+      const min = String(date.getMinutes()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
+    } catch (e) {
+      return isoString.substring(0, 16).replace('T', ' ');
+    }
+  };
+
+  const renderOrderItem = ({ item: order }) => {
+    const restaurant = order.restaurantId || {};
+    
+    return (
+      <View style={styles.orderCard}>
+        {/* Card Header */}
+        <View style={styles.cardHeader}>
+          <View style={styles.restaurantInfo}>
+            <Image
+              source={{ uri: restaurant.image || 'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=100&h=100&fit=crop' }}
+              style={styles.restaurantImage}
+            />
+            <Text style={styles.restaurantName} numberOfLines={1}>
+              {restaurant.name || 'Unknown Restaurant'}
+            </Text>
+          </View>
+          <Text style={styles.orderDate}>{formatDate(order.date)}</Text>
+        </View>
+
+        {/* Card Body - Items list */}
+        <View style={styles.itemsSection}>
+          {order.items.map((item, index) => (
+            <Text key={index} style={styles.itemRow}>
+              • {item.quantity}x {item.productName} (₪{item.productPrice} each)
+            </Text>
+          ))}
+        </View>
+
+        {/* Card Footer */}
+        <View style={styles.cardFooter}>
+          <View style={styles.priceContainer}>
+            <Text style={styles.priceLabel}>Total:</Text>
+            <Text style={styles.priceText}>₪{order.totalPrice}</Text>
+          </View>
+          <View style={styles.badgeContainer}>
+            <Text style={styles.badgeText}>Completed</Text>
+          </View>
+        </View>
+      </View>
+    );
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Navigation Header */}
@@ -12,57 +94,45 @@ export default function OrdersScreen({ navigation }) {
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Orders</Text>
-        <View style={{ width: 24 }} /> {/* visual spacer to balance back button */}
+        <Text style={styles.headerTitle}>Order History</Text>
+        <View style={{ width: 36 }} /> {/* visual spacer to balance back button */}
       </View>
 
-      <View style={styles.content}>
-        <Ionicons name="receipt-outline" size={56} color={Colors.primary} />
-        <Text style={styles.title}>Orders</Text>
-        <Text style={styles.subtitle}>Your order history will appear here</Text>
-      </View>
+      {/* Loading State */}
+      {isLoading && (
+        <View style={styles.centeredState}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+        </View>
+      )}
+
+      {/* Error State */}
+      {!isLoading && error && (
+        <View style={styles.centeredState}>
+          <Ionicons name="alert-circle-outline" size={48} color="#ef4444" />
+          <Text style={styles.stateTitle}>Error loading history</Text>
+          <Text style={styles.stateText}>{error}</Text>
+        </View>
+      )}
+
+      {/* Empty State */}
+      {!isLoading && !error && orders.length === 0 && (
+        <View style={styles.centeredState}>
+          <Text style={styles.stateEmoji}>🍕</Text>
+          <Text style={styles.stateTitle}>No orders placed yet</Text>
+          <Text style={styles.stateText}>When you order from restaurants, your order receipt history will show up here.</Text>
+        </View>
+      )}
+
+      {/* Orders List */}
+      {!isLoading && !error && orders.length > 0 && (
+        <FlatList
+          data={orders}
+          renderItem={renderOrderItem}
+          keyExtractor={(item) => item._id}
+          contentContainerStyle={styles.listContainer}
+          showsVerticalScrollIndicator={false}
+        />
+      )}
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.white,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-  },
-  backButton: {
-    padding: 4,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: FontWeights.bold,
-    color: Colors.textDark,
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 24,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: FontWeights.extraBold,
-    color: Colors.textDark,
-    marginTop: 16,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: Colors.textSecondary,
-    marginTop: 8,
-  },
-});
-
