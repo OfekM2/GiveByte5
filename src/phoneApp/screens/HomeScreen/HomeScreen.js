@@ -29,7 +29,7 @@ export default function HomeScreen({ navigation }) {
   };
 
   const handleRestaurantPress = (restaurant) => {
-    console.log('Restaurant tapped:', restaurant.name);
+    navigation.navigate('Restaurant', { restaurant });
   };
 
   const handleSearchChange = async (text) => {

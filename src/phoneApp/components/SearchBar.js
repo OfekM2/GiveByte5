@@ -6,8 +6,6 @@ import { FontSizes } from '../constants/typography';
 
 /**
  * Wolt-style search bar — a rounded input with a search icon.
- * Currently static (no search logic). Accepts standard TextInput props
- * so it's ready to wire up later.
  */
 export default function SearchBar({ value, onChangeText, placeholder = 'Search' }) {
   return (
