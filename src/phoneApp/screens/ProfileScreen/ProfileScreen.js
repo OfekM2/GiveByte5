@@ -55,7 +55,7 @@ export default function ProfileScreen({ navigation }) {
           <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Profile</Text>
-        <View style={{ width: 36 }} /> {/* visual spacer to balance back button */}
+        <View style={{ width: 36 }} />
       </View>
 
       {/* Loading State */}
@@ -66,7 +66,7 @@ export default function ProfileScreen({ navigation }) {
       )}
 
       {/* Error State */}
-      {!isLoading && error && (
+      {!isLoading && !!error && (
         <View style={styles.centeredState}>
           <Ionicons name="alert-circle-outline" size={48} color="#ef4444" />
           <Text style={styles.errorText}>{error}</Text>
@@ -74,7 +74,7 @@ export default function ProfileScreen({ navigation }) {
       )}
 
       {/* Profile Details */}
-      {!isLoading && !error && user && (
+      {!isLoading && !error && !!user && (
         <ScrollView style={styles.scrollContainer} contentContainerStyle={styles.scrollContent}>
           <View style={styles.profileCard}>
             {/* Avatar */}

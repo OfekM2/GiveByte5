@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import {View, Text, Image, TouchableOpacity, FlatList, ScrollView, ActivityIndicator, SafeAreaView} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { styles } from './RestaurantScreen.styles';
-import { fetchRestaurantProducts } from '../../services/api';
+import { fetchRestaurantProducts, recordProductView } from '../../services/api';
 import { Colors } from '../../constants/colors';
+import { CartContext } from '../../context/CartContext';
 
 const CATEGORIES = ['Full Menu', 'Main', 'Side', 'Drink', 'Dessert'];
 
@@ -13,6 +14,10 @@ export default function RestaurantScreen({ route, navigation }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeCategory, setActiveCategory] = useState('Full Menu');
+
+  const { cartItems, addToCart } = useContext(CartContext);
+  const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const totalPrice = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   useEffect(() => {
     const loadProducts = async () => {
@@ -98,9 +103,28 @@ export default function RestaurantScreen({ route, navigation }) {
         </Text>
         <Text style={styles.productPrice}>₪{item.price.toFixed(2)}</Text>
       </View>
-      {item.image && (
-        <Image source={{ uri: item.image }} style={styles.productImage} />
-      )}
+      <View style={styles.imageContainer}>
+        {item.image ? (
+          <Image source={{ uri: item.image }} style={styles.productImage} />
+        ) : (
+          <View style={[styles.productImage, { backgroundColor: Colors.inputBackground }]} />
+        )}
+        <TouchableOpacity 
+          style={styles.addButton}
+          onPress={() => {
+            const restaurantId = restaurant._id || restaurant.id;
+            const productId = item._id || item.id;
+            recordProductView(restaurantId, productId);
+            addToCart({ 
+              ...item, 
+              restaurantId, 
+              deliveryFee: restaurant.deliveryFee 
+            });
+          }}
+        >
+          <Ionicons name="add" size={20} color={Colors.white} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 
@@ -139,16 +163,21 @@ export default function RestaurantScreen({ route, navigation }) {
       />
       
       {/* Floating View Cart Button */}
-      <View style={styles.floatingButtonContainer}>
-        <TouchableOpacity 
-          style={styles.floatingButton}
-          onPress={() => navigation.navigate('Cart')}
-        >
-          <Ionicons name="cart-outline" size={24} color={Colors.white} />
-          <Text style={styles.floatingButtonText}>View Cart</Text>
-          <Ionicons name="chevron-forward" size={24} color={Colors.white} />
-        </TouchableOpacity>
-      </View>
+      {totalItems > 0 && (
+        <View style={styles.floatingButtonContainer}>
+          <TouchableOpacity 
+            style={styles.floatingButton}
+            onPress={() => navigation.navigate('Cart')}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Ionicons name="cart-outline" size={24} color={Colors.white} />
+              <Text style={[styles.floatingButtonText, { marginLeft: 10 }]}>{totalItems}</Text>
+            </View>
+            <Text style={styles.floatingButtonText}>View Cart</Text>
+            <Text style={styles.floatingButtonText}>₪{totalPrice.toFixed(2)}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 }

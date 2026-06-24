@@ -16,7 +16,7 @@ export default function LoginScreen({ navigation }) {
       setError(null);
       const response = await login(username, password);
       if (response && response.success) {
-        navigation.replace('Home');
+        navigation.replace('Main');
       }
     } catch (err) {
       console.log('Login failed:', err);
@@ -60,7 +60,7 @@ export default function LoginScreen({ navigation }) {
             autoCapitalize="none"
           />
 
-          {error && <Text style={loginStyles.errorText}>{error}</Text>}
+          {!!error && <Text style={loginStyles.errorText}>{error}</Text>}
 
           <PrimaryButton title="Sign In" onPress={handleLogin} />
         </View>
