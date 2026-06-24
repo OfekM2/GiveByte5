@@ -7,6 +7,7 @@ import HomeScreen from '../screens/HomeScreen/HomeScreen';
 import OrdersScreen from '../screens/OrdersScreen/OrdersScreen';
 import CartScreen from '../screens/CartScreen/CartScreen';
 import ProfileScreen from '../screens/ProfileScreen/ProfileScreen';
+import RestaurantScreen from '../screens/RestaurantScreen/RestaurantScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -21,6 +22,7 @@ export default function AppNavigator() {
       <Stack.Screen name="Orders" component={OrdersScreen} />
       <Stack.Screen name="Cart" component={CartScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
+      <Stack.Screen name="Restaurant" component={RestaurantScreen} />
     </Stack.Navigator>
   );
 }

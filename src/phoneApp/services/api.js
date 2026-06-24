@@ -177,3 +177,16 @@ export async function fetchUserOrders() {
   }
   return response.json();
 }
+
+/**
+ * Fetch products for a specific restaurant.
+ * @param {string} restaurantId The ID of the restaurant
+ * @returns {Promise<Array>} Array of product objects.
+ */
+export async function fetchRestaurantProducts(restaurantId) {
+  const response = await fetch(`${API_BASE_URL}/api/restaurants/${restaurantId}/products`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch restaurant products');
+  }
+  return response.json();
+}
