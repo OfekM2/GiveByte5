@@ -1,68 +1,76 @@
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity } from 'react-native';
+import React, { useContext, useState } from 'react';
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
-import { FontWeights } from '../../constants/typography';
+import { CartContext } from '../../context/CartContext';
+import { calculateCartTotals, processCheckout } from '../../utils/cartUtils';
+import CartItem from '../../components/CartItem';
+import CartFooter from '../../components/CartFooter';
+import { styles } from './CartScreen.styles';
 
 export default function CartScreen({ navigation }) {
+  const { cartItems, updateQuantity, removeFromCart, clearCart } = useContext(CartContext);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  const totals = calculateCartTotals(cartItems);
+
+  const handleCheckout = async () => {
+    if (cartItems.length === 0) return;
+
+    setIsCheckingOut(true);
+    try {
+      await processCheckout(cartItems);
+      Alert.alert("Success", "Thank you for your order!");
+      clearCart();
+      navigation.navigate('Home');
+    } catch (error) {
+      console.error("Checkout error:", error);
+      Alert.alert("Error", error.message || "An error occurred while placing the order.");
+    } finally {
+      setIsCheckingOut(false);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Navigation Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
+          <Ionicons name="close" size={28} color={Colors.textDark} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Cart</Text>
-        <View style={{ width: 24 }} /> {/* visual spacer to balance back button */}
+        <Text style={styles.headerTitle}>Your Order</Text>
+        <View style={{ width: 28 }} />
       </View>
 
-      <View style={styles.content}>
-        <Ionicons name="cart-outline" size={56} color={Colors.primary} />
-        <Text style={styles.title}>Cart</Text>
-        <Text style={styles.subtitle}>Your cart is empty</Text>
-      </View>
+      {cartItems.length === 0 ? (
+        <View style={styles.emptyContent}>
+          <Ionicons name="cart-outline" size={64} color={Colors.placeholder} />
+          <Text style={styles.title}>Cart is empty</Text>
+          <Text style={styles.subtitle}>Add some items from a restaurant</Text>
+        </View>
+      ) : (
+        <View style={{ flex: 1 }}>
+          <FlatList
+            data={cartItems}
+            keyExtractor={(item, index) => item._id || item.id || index.toString()}
+            renderItem={({ item }) => (
+              <CartItem 
+                item={item} 
+                onIncrease={(id) => updateQuantity(id, 1)}
+                onDecrease={(id) => updateQuantity(id, -1)}
+                onRemove={(id) => removeFromCart(id)}
+              />
+            )}
+            contentContainerStyle={styles.listContent}
+          />
+          <CartFooter 
+            totals={totals}
+            isCheckingOut={isCheckingOut}
+            onCheckout={handleCheckout}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.white,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
-  },
-  backButton: {
-    padding: 4,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: FontWeights.bold,
-    color: Colors.textDark,
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 24,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: FontWeights.extraBold,
-    color: Colors.textDark,
-    marginTop: 16,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: Colors.textSecondary,
-    marginTop: 8,
-  },
-});
 

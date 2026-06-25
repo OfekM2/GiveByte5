@@ -95,7 +95,7 @@ export default function OrdersScreen({ navigation }) {
           <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Order History</Text>
-        <View style={{ width: 36 }} /> {/* visual spacer to balance back button */}
+        <View style={{ width: 36 }} />
       </View>
 
       {/* Loading State */}
@@ -106,7 +106,7 @@ export default function OrdersScreen({ navigation }) {
       )}
 
       {/* Error State */}
-      {!isLoading && error && (
+      {!isLoading && !!error && (
         <View style={styles.centeredState}>
           <Ionicons name="alert-circle-outline" size={48} color="#ef4444" />
           <Text style={styles.stateTitle}>Error loading history</Text>

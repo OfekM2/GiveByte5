@@ -57,7 +57,7 @@ export default function DefaultHomeFeed({
       )}
 
       {/* Error state */}
-      {!isLoading && error && (
+      {!isLoading && !!error && (
         <View style={homeStyles.centeredState}>
           <Ionicons name="cloud-offline-outline" size={48} color={Colors.textSecondary} />
           <Text style={homeStyles.stateText}>Could not load restaurants</Text>

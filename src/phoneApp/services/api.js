@@ -190,3 +190,50 @@ export async function fetchRestaurantProducts(restaurantId) {
   }
   return response.json();
 }
+
+/**
+ * Create a new order.
+ * @param {object} payload The order details { restaurantId, items }
+ */
+export async function createOrder(payload) {
+  if (!currentUser || !currentUser.id) {
+    throw new Error('No user is currently logged in');
+  }
+
+  const headers = { 'Content-Type': 'application/json' };
+  if (currentToken) {
+    headers['Authorization'] = `Bearer ${currentToken}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/orders`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload)
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to place order');
+  }
+  return response.headers.get('Location');
+}
+
+/**
+ * Record a product view for analytics (triggers the TCP server).
+ * @param {string} restaurantId 
+ * @param {string} productId 
+ */
+export async function recordProductView(restaurantId, productId) {
+  if (!currentToken) return; // Silent return if not logged in
+
+  try {
+    await fetch(`${API_BASE_URL}/api/restaurants/${restaurantId}/products/${productId}`, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${currentToken}`
+      }
+    });
+  } catch (error) {
+    console.error("Failed to trigger product view update:", error);
+  }
+}
