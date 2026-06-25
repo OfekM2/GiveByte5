@@ -54,7 +54,7 @@ export const handleAddToCart = async (productToAdd, id, addToCart, navigate, del
     }
     addToCart({ 
         ...productToAdd, 
-        restaurantId: parseInt(id),
+        restaurantId: id,
         deliveryFee: deliveryFee
     });
 };

@@ -77,7 +77,7 @@ export default function DefaultHomeFeed({
         <FlatList
           data={filteredRestaurants}
           renderItem={renderRestaurantCard}
-          keyExtractor={(item) => item._id}
+          keyExtractor={(item) => item.id || item._id}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={homeStyles.restaurantList}

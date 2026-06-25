@@ -12,5 +12,14 @@ const orderSchema = new mongoose.Schema({
     date:         { type: String },
     items:        [itemSchema],
     totalPrice:   { type: Number, default: 0 }
+}, {
+    toJSON: {
+        virtuals: true,
+        transform: function (doc, ret) {
+            ret.id = ret._id;
+            delete ret._id;
+            delete ret.__v;
+        }
+    }
 });
 module.exports = mongoose.model('Order', orderSchema);

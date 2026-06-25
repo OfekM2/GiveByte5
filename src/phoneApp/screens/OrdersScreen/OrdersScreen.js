@@ -128,7 +128,7 @@ export default function OrdersScreen({ navigation }) {
         <FlatList
           data={orders}
           renderItem={renderOrderItem}
-          keyExtractor={(item) => item._id}
+          keyExtractor={(item) => item.id || item._id}
           contentContainerStyle={styles.listContainer}
           showsVerticalScrollIndicator={false}
         />
