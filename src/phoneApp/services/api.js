@@ -97,6 +97,27 @@ export async function login(username, password) {
 }
 
 /**
+ * Register a new user (customer).
+ * @param {object} userData - { username, password, name, phoneNumber, email, address, image, role }
+ * @returns {Promise<object>} The created user object from the server.
+ */
+export async function register(userData) {
+  console.log('API register called for', userData.username);
+  const response = await fetch(`${API_BASE_URL}/api/users`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(userData),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Registration failed. Please try again.');
+  }
+
+  return response.json();
+}
+
+/**
  * Get the currently logged-in user context.
  */
 export function getCurrentUser() {

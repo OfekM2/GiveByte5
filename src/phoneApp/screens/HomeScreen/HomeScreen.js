@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { homeStyles } from './HomeScreen.styles';
 import { categories } from '../../constants/dummyData';
 import { loadRestaurants, toggleCategory } from '../../utils/restaurantUtils';

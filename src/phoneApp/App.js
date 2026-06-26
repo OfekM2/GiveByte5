@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, Image, StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import AppNavigator from './navigation/AppNavigator';
 import { Colors } from './constants/colors';
@@ -19,21 +20,25 @@ export default function App() {
   // Show splash screen with GiveByte logo while app is loading
   if (!isReady) {
     return (
-      <SafeAreaView style={styles.splashContainer}>
-        <Image 
-          source={require('./assets/images/logo_cyan.png')} 
-          style={styles.splashLogo} 
-          resizeMode="contain" 
-        />
-      </SafeAreaView>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.splashContainer}>
+          <Image 
+            source={require('./assets/images/logo_cyan.png')} 
+            style={styles.splashLogo} 
+            resizeMode="contain" 
+          />
+        </SafeAreaView>
+      </SafeAreaProvider>
     );
   }
 
   // Once ready, load the Navigation and screens
   return (
-    <NavigationContainer>
-      <AppNavigator />
-    </NavigationContainer>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <AppNavigator />
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
 
