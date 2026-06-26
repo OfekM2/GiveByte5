@@ -39,7 +39,7 @@ export default function SearchResults({ query, results, isSearching, onRestauran
           <FlatList
             data={results.restaurants}
             renderItem={renderRestaurantCard}
-            keyExtractor={(item) => `search-rest-${item._id}`}
+            keyExtractor={(item) => `search-rest-${item.id || item._id}`}
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={homeStyles.restaurantList}
@@ -52,7 +52,7 @@ export default function SearchResults({ query, results, isSearching, onRestauran
         <View style={homeStyles.searchSection}>
           <Text style={homeStyles.searchSectionTitle}>Menu Items</Text>
           {results.products.map((product) => (
-            <View key={product._id} style={homeStyles.productItem}>
+            <View key={product.id || product._id} style={homeStyles.productItem}>
               <View style={homeStyles.productInfo}>
                 <Text style={homeStyles.productName}>{product.name}</Text>
                 <Text style={homeStyles.productDescription} numberOfLines={2}>{product.description}</Text>

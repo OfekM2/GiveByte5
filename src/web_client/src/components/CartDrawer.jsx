@@ -40,7 +40,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
         try {
             for (const restaurantId in groupedItems) {
                 const payload = {
-                    restaurantId: parseInt(restaurantId),
+                    restaurantId: restaurantId,
                     items: groupedItems[restaurantId].map(item => ({
                         productId: item.id,
                         productName: item.name,

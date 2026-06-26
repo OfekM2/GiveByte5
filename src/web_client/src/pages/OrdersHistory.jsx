@@ -20,18 +20,15 @@ const OrdersHistory = () => {
                 if (response.ok) {
                     const ordersData = await response.json();
 
-                    const enrichedOrders = await Promise.all(
-                        ordersData.map(async (order) => {
-                            const restResponse = await fetch(`${process.env.REACT_APP_API_URL}/api/restaurants/${order.restaurantId}`);
-                            const restaurantData = await restResponse.json();
-
-                            return {
-                                ...order,
-                                restaurantName: restaurantData.name,
-                                restaurantImage: restaurantData.image
-                            };
-                        })
-                    );
+                    const enrichedOrders = ordersData.map((order) => {
+                        // The backend uses .populate('restaurantId') so it's already an object
+                        const restaurant = typeof order.restaurantId === 'object' ? order.restaurantId : {};
+                        return {
+                            ...order,
+                            restaurantName: restaurant.name || 'Unknown Restaurant',
+                            restaurantImage: restaurant.image || ''
+                        };
+                    });
 
                     setOrders(enrichedOrders);
                 }

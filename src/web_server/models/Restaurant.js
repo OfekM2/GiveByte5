@@ -11,5 +11,14 @@ const restaurantSchema = new mongoose.Schema({
     rating:      { type: Number },
     deliveryFee: { type: Number, default: 0 },
     image:       { type: String }
+}, {
+    toJSON: {
+        virtuals: true,
+        transform: function (doc, ret) {
+            ret.id = ret._id;
+            delete ret._id;
+            delete ret.__v;
+        }
+    }
 });
 module.exports = mongoose.model('Restaurant', restaurantSchema);
