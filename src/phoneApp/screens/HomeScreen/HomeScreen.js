@@ -89,11 +89,10 @@ export default function HomeScreen({ navigation }) {
           )}
         </ScrollView>
 
-        {/* Bottom Floating bar containing orders button and search bar */}
+        {/* Bottom Floating bar containing search bar */}
         <HomeBottomBar
           searchQuery={searchQuery}
           onSearchChange={handleSearchChange}
-          onOrdersPress={() => navigation.navigate('Orders')}
         />
       </KeyboardAvoidingView>
     </SafeAreaView>

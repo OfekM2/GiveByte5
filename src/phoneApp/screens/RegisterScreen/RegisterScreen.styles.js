@@ -40,6 +40,35 @@ export const registerStyles = StyleSheet.create({
     fontWeight: FontWeights.extraBold,
     letterSpacing: -0.5,
   },
+  roleToggleContainer: {
+    flexDirection: 'row',
+    backgroundColor: Colors.inputBackground,
+    borderRadius: 12,
+    padding: 4,
+    marginBottom: 24,
+  },
+  roleToggleButton: {
+    flex: 1,
+    paddingVertical: 12,
+    alignItems: 'center',
+    borderRadius: 8,
+  },
+  roleToggleActive: {
+    backgroundColor: Colors.white,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  roleToggleText: {
+    fontSize: FontSizes.medium,
+    fontWeight: FontWeights.semiBold,
+    color: Colors.textSecondary,
+  },
+  roleToggleTextActive: {
+    color: Colors.primary,
+  },
   errorText: {
     color: '#ff4d4f',
     fontSize: FontSizes.small,

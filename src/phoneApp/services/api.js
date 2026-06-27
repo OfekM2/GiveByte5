@@ -89,8 +89,12 @@ export async function login(username, password) {
     const payloadJson = base64Decode(payloadBase64);
     const payload = JSON.parse(payloadJson);
     currentUser = { id: payload.userId };
+    
+    // Fetch full profile immediately to get the role
+    const fullProfile = await fetchUserProfile();
+    currentUser = fullProfile;
   } catch (e) {
-    console.error('Failed to parse JWT payload', e);
+    console.error('Failed to parse JWT payload or fetch profile', e);
   }
 
   return { success: true };
@@ -257,4 +261,102 @@ export async function recordProductView(restaurantId, productId) {
   } catch (error) {
     console.error("Failed to trigger product view update:", error);
   }
+}
+
+// ==========================================
+// BUSINESS OWNER ENDPOINTS
+// ==========================================
+
+export async function createRestaurant(payload) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
+  const response = await fetch(`${API_BASE_URL}/api/restaurants`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to create restaurant');
+  }
+  return response.json();
+}
+
+export async function updateRestaurant(id, payload) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
+  const response = await fetch(`${API_BASE_URL}/api/restaurants/${id}`, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to update restaurant');
+  }
+  return response.json();
+}
+
+export async function deleteRestaurant(id) {
+  const headers = {};
+  if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
+  const response = await fetch(`${API_BASE_URL}/api/restaurants/${id}`, {
+    method: 'DELETE',
+    headers
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to delete restaurant');
+  }
+  return response.json();
+}
+
+export async function createProduct(restaurantId, payload) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
+  const response = await fetch(`${API_BASE_URL}/api/restaurants/${restaurantId}/products`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to create product');
+  }
+  return response.json();
+}
+
+export async function updateProduct(restaurantId, productId, payload) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
+  const response = await fetch(`${API_BASE_URL}/api/restaurants/${restaurantId}/products/${productId}`, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to update product');
+  }
+  return response.json();
+}
+
+export async function deleteProduct(restaurantId, productId) {
+  const headers = {};
+  if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
+  const response = await fetch(`${API_BASE_URL}/api/restaurants/${restaurantId}/products/${productId}`, {
+    method: 'DELETE',
+    headers
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to delete product');
+  }
+  return response.json();
 }
