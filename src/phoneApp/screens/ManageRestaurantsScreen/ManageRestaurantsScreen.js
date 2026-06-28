@@ -7,7 +7,7 @@ import { createStyles } from './ManageRestaurantsScreen.styles';
 import { fetchRestaurants, deleteRestaurant, getCurrentUser } from '../../services/api';
 
 export default function ManageRestaurantsScreen({ navigation }) {
-  const { colors } = useTheme();
+  const { colors, isDarkMode, toggleTheme } = useTheme();
   const styles = createStyles(colors);
 
   const [restaurants, setRestaurants] = useState([]);
@@ -99,6 +99,9 @@ export default function ManageRestaurantsScreen({ navigation }) {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>My Restaurants</Text>
+        <TouchableOpacity onPress={toggleTheme}>
+          <Ionicons name={isDarkMode ? 'sunny' : 'moon-outline'} size={24} color={colors.textDark} />
+        </TouchableOpacity>
       </View>
 
       {loading ? (
