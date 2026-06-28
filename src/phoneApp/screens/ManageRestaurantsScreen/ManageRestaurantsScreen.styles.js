@@ -26,6 +26,19 @@ export const createStyles = (colors) => StyleSheet.create({
     fontWeight: FontWeights.bold,
     color: colors.textDark,
   },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  iconButton: {
+    marginRight: 16,
+  },
+  avatar: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#e9ecef',
+  },
   listContainer: {
     paddingBottom: 24,
   },
