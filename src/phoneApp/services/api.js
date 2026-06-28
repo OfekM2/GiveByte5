@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /**
  * API service layer for communicating with the GiveByte backend.
@@ -252,6 +253,8 @@ export async function recordProductView(restaurantId, productId) {
   if (!currentToken) return; // Silent return if not logged in
 
   try {
+    await AsyncStorage.setItem('@last_viewed_product', productId);
+
     await fetch(`${API_BASE_URL}/api/restaurants/${restaurantId}/products/${productId}`, {
       method: 'GET',
       headers: {
@@ -260,6 +263,21 @@ export async function recordProductView(restaurantId, productId) {
     });
   } catch (error) {
     console.error("Failed to trigger product view update:", error);
+  }
+}
+
+export async function getRecommendations(productId) {
+  if (!currentToken) return [];
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/recommendations/${productId}`, {
+      headers: { 'Authorization': `Bearer ${currentToken}` }
+    });
+    if (!response.ok) return [];
+    return await response.json();
+  } catch (error) {
+    console.error("Failed to fetch recommendations:", error);
+    return [];
   }
 }
 

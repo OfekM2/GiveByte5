@@ -22,6 +22,7 @@ const userRouter = require('./routes/userRoutes');
 const restaurantRouter = require('./routes/restaurantRoutes');
 const ordersRouter = require('./routes/orderRoutes');
 const searchRouter = require('./routes/searchRoutes');
+const recommendationRouter = require('./routes/recommendationRoutes');
 
 // Middleware and Routes
 app.use(cors()); 
@@ -32,6 +33,7 @@ app.use('/api', userRouter);
 app.use('/api/restaurants', restaurantRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/search', searchRouter);
+app.use('/api/recommendations', recommendationRouter);
 
 /*
 app.listen(port, () => {

@@ -5,61 +5,62 @@ class TCPClient {
     #host;
     #port;
     #isConnected;
+    #isConnecting;
     #buffer;
     #queue;
     #isProcessing;
 
-    // Initialize the TCP client and set up event handlers
     constructor(host, port) {
         this.#host = host;
         this.#port = port;
-        this.#client = new net.Socket();
         this.#isConnected = false;
+        this.#isConnecting = false;
         this.#buffer = '';
         this.#queue = [];
         this.#isProcessing = false;
-
-        this.#init();
     }
 
-    // Set up TCP connection and event listeners
     #init() {
-        // Attempt to connect to the TCP server
+        if (this.#isConnected || this.#isConnecting) return;
+        this.#isConnecting = true;
+        this.#client = new net.Socket();
+
         this.#client.connect(this.#port, this.#host, () => {
             this.#isConnected = true;
+            this.#isConnecting = false;
             this.#processQueue();
         });
 
-        // Handle incoming data from the TCP server
         this.#client.on('data', (data) => {
             this.#buffer += data.toString();
             this.#handleIncomingData();
         });
 
-        // Handle connection closure and attempt auto-reconnection
         this.#client.on('close', () => {
-            console.warn('[TCPClient] Connection closed. Attempting auto-reconnection in 5 seconds...');
             this.#isConnected = false;
-            this.#isProcessing = false;
-            setTimeout(() => this.#init(), 5000);
+            this.#isConnecting = false;
+            // Reconnect if there are pending items
+            if (this.#queue.length > 0) {
+                setTimeout(() => this.#init(), 1000);
+            }
         });
 
-        // Handle socket errors and reject the current request if an error occurs
         this.#client.on('error', (err) => {
-            console.error('[TCPClient] Socket error encountered:', err.message);
             this.#failCurrentRequest(err);
         });
     }
 
-    // Send a command to the TCP server and return a promise that resolves with the response
     sendCommand(command) {
         return new Promise((resolve, reject) => {
             this.#queue.push({ command, resolve, reject });
-            this.#processQueue();
+            if (!this.#isConnected && !this.#isConnecting) {
+                this.#init();
+            } else {
+                this.#processQueue();
+            }
         });
     }
 
-    // Process the command queue, ensuring only one command is sent at a time
     #processQueue() {
         if (this.#isProcessing || this.#queue.length === 0 || !this.#isConnected) {
             return;
@@ -71,18 +72,28 @@ class TCPClient {
         this.#client.write(currentItem.command + '\n');
     }
 
-    // Handle incoming data from the TCP server and resolve the corresponding promise based on the response format
     #handleIncomingData() {
         if (this.#queue.length === 0) return;
 
         const currentItem = this.#queue[0];
-        const firstNewlineIdx = this.#buffer.indexOf('\n');
+        let firstNewlineIdx = this.#buffer.indexOf('\n');
         
-        if (firstNewlineIdx === -1) return;
+        // C++ Server bug fallback for statuses that don't append \n
+        if (firstNewlineIdx === -1) {
+            const knownStatuses = ['201 Created', '204 No Content', '404 Not Found', '400 Bad Request'];
+            for (const status of knownStatuses) {
+                if (this.#buffer.startsWith(status)) {
+                    const fullResponse = this.#buffer.substring(0, status.length);
+                    this.#buffer = this.#buffer.substring(status.length);
+                    this.#resolveCurrentRequest(fullResponse);
+                    return;
+                }
+            }
+            return; // Wait for more data
+        }
 
         const firstLine = this.#buffer.substring(0, firstNewlineIdx).trim();
 
-        // Handle multi-line responses for specific commands based on the first line of the response
         if (firstLine === '200 Ok') {
             const secondNewlineIdx = this.#buffer.indexOf('\n', firstNewlineIdx + 1);
             if (secondNewlineIdx !== -1) {
@@ -96,7 +107,6 @@ class TCPClient {
             return;
         }
 
-        // Special handling for HELP command responses that may contain multiple lines until a specific terminator is found
         if (!firstLine.match(/^(201|204|400|404)/) && currentItem.command.toUpperCase() === 'HELP') {
             const helpEndIdx = this.#buffer.indexOf('help\n');
             if (helpEndIdx !== -1) {
@@ -112,24 +122,36 @@ class TCPClient {
         this.#resolveCurrentRequest(fullResponse);
     }
 
-    // Resolve the current request's promise with the response from the TCP server
     #resolveCurrentRequest(response) {
         const item = this.#queue.shift();
         this.#isProcessing = false;
         if (item) item.resolve(response.trim());
-        this.#processQueue(); 
+        
+        if (this.#queue.length > 0) {
+            this.#processQueue(); 
+        } else {
+            // Close the connection so we don't hold the single-threaded C++ server hostage!
+            if (this.#client) this.#client.destroy();
+            this.#isConnected = false;
+            this.#isConnecting = false;
+        }
     }
 
-    // Reject the current request's promise with an error if a socket error occurs
     #failCurrentRequest(error) {
         const item = this.#queue.shift();
         this.#isProcessing = false;
         if (item) item.reject(error);
-        this.#processQueue();
+        
+        if (this.#queue.length > 0) {
+            this.#processQueue();
+        } else {
+            if (this.#client) this.#client.destroy();
+            this.#isConnected = false;
+            this.#isConnecting = false;
+        }
     }
 }
 
-// Create a singleton instance of the TCPClient with the specified host and port, and export a function to send commands to the TCP server
 const host = process.env.TCP_HOST || '127.0.0.1';
 const port = parseInt(process.env.TCP_PORT || '8080', 10);
 const tcpClientInstance = new TCPClient(host, port);

@@ -9,8 +9,8 @@ export const createStyles = (colors) => StyleSheet.create({
     backgroundColor: colors.white,
   },
   coverImage: {
-    width: '100%',
-    height: 250,
+    width: width,
+    height: 280,
   },
   backButton: {
     position: 'absolute',

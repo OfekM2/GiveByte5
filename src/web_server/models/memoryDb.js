@@ -113,6 +113,10 @@ class MemoryDb {
         return Product.findOne({ _id: productId, restaurantId });
     }
 
+    async getProductsByIds(productIds) {
+        return Product.find({ _id: { $in: productIds } }).populate('restaurantId');
+    }
+
     async updateProductInRestaurant(restaurantId, productId, name, type, price, description, image) {
         const update = {};
         if (name !== undefined) update.name = name;

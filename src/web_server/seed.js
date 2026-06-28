@@ -229,6 +229,36 @@ async function seed() {
     }
   }
 
+  // Seed the C++ server with realistic views via TCP to keep memory in sync
+  const admin = createdUsers.find(u => u.username === 'admin');
+  const tokyoRoll = createdRestaurants.find(r => r.name === 'Tokyo Roll');
+
+  if (john && admin && bellaPasta && tokyoRoll) {
+      const { sendCommandToTCP } = require('./services/tcpClient');
+      const recordView = async (userId, productId) => {
+          let res = await sendCommandToTCP(`PATCH ${userId} ${productId}`);
+          if (res.startsWith('404')) {
+              await sendCommandToTCP(`POST ${userId} ${productId}`);
+          }
+      };
+
+      const bellaProducts = await Product.find({ restaurantId: bellaPasta._id });
+      const tokyoProducts = await Product.find({ restaurantId: tokyoRoll._id });
+      
+      // John viewed Bella Pasta's products
+      for (const p of bellaProducts) {
+          await recordView(john._id, p._id);
+      }
+      // Admin viewed Bella Pasta's products AND Tokyo Roll's products
+      for (const p of bellaProducts) {
+          await recordView(admin._id, p._id);
+      }
+      for (const p of tokyoProducts) {
+          await recordView(admin._id, p._id);
+      }
+      console.log(`Seeded C++ memory with ${bellaProducts.length * 2 + tokyoProducts.length} views via TCP.`);
+  }
+
   // Summary
   console.log('── Seed Complete ──');
   console.log(`  Users:       ${createdUsers.length}`);
@@ -239,6 +269,7 @@ async function seed() {
   console.log('  Admin    → username: admin, password: Admin1234');
 
   await mongoose.disconnect();
+  process.exit(0);
 }
 
 seed().catch(err => {
