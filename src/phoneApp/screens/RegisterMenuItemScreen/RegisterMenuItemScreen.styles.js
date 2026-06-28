@@ -64,13 +64,13 @@ export const createStyles = (colors) => StyleSheet.create({
   pickerLabel: {
     fontSize: FontSizes.medium,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 8,
   },
   pickerWrapper: {
-    backgroundColor: Colors.inputBackground,
+    backgroundColor: colors.inputBackground,
     borderWidth: 1,
-    borderColor: Colors.inputBorder,
+    borderColor: colors.inputBorder,
     borderRadius: 8,
     overflow: 'hidden',
   },

@@ -99,9 +99,18 @@ export default function ManageRestaurantsScreen({ navigation }) {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>My Restaurants</Text>
-        <TouchableOpacity onPress={toggleTheme}>
-          <Ionicons name={isDarkMode ? 'sunny' : 'moon-outline'} size={24} color={colors.textDark} />
-        </TouchableOpacity>
+        <View style={styles.headerRight}>
+          <TouchableOpacity onPress={toggleTheme} style={styles.iconButton}>
+            <Ionicons name={isDarkMode ? 'sunny' : 'moon-outline'} size={24} color={colors.textDark} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
+            {currentUser?.image ? (
+              <Image source={{ uri: currentUser.image }} style={styles.avatar} />
+            ) : (
+              <View style={styles.avatar} />
+            )}
+          </TouchableOpacity>
+        </View>
       </View>
 
       {loading ? (

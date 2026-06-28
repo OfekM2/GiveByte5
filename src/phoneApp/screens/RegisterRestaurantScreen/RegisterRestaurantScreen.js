@@ -141,7 +141,7 @@ export default function RegisterRestaurantScreen({ route, navigation }) {
               onValueChange={v => handleFieldChange('category', v)}
               style={styles.picker}
             >
-              <Picker.Item label="Select a category" value="" color={Colors.placeholder} />
+              <Picker.Item label="Select a category" value="" color={colors.placeholder} />
               {availableCategories.map(cat => (
                 <Picker.Item key={cat} label={cat} value={cat} />
               ))}

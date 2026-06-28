@@ -130,7 +130,7 @@ export default function RegisterMenuItemScreen({ route, navigation }) {
               onValueChange={v => handleFieldChange('type', v)}
               style={styles.picker}
             >
-              <Picker.Item label="Select a category" value="" color={Colors.placeholder} />
+              <Picker.Item label="Select a category" value="" color={colors.placeholder} />
               {availableCategories.map(cat => (
                 <Picker.Item key={cat} label={cat} value={cat} />
               ))}
