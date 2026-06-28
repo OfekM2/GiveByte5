@@ -4,6 +4,7 @@ import { View, Text, FlatList, ActivityIndicator, TouchableOpacity } from 'react
 import { Ionicons } from '@expo/vector-icons';
 import { createHomeStyles } from '../screens/HomeScreen/HomeScreen.styles';
 import CategoryCarousel from './CategoryCarousel';
+import RecommendationsCarousel from './RecommendationsCarousel';
 import RestaurantCard from './RestaurantCard';
 import { filterByCategory } from '../utils/restaurantUtils';
 
@@ -88,6 +89,9 @@ export default function DefaultHomeFeed({
           nestedScrollEnabled={true}
         />
       )}
+
+      {/* Recommendations Carousel */}
+      <RecommendationsCarousel />
     </View>
   );
 }
