@@ -1,11 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const registerStyles = StyleSheet.create({
+export const createRegisterStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
   },
   header: {
     flexDirection: 'row',
@@ -23,7 +22,7 @@ export const registerStyles = StyleSheet.create({
     padding: 8,
   },
   switchPageText: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontSize: FontSizes.small,
     fontWeight: FontWeights.semiBold,
   },
@@ -35,14 +34,14 @@ export const registerStyles = StyleSheet.create({
   title: {
     textAlign: 'center',
     marginBottom: 30,
-    color: Colors.primary,
+    color: colors.primary,
     fontSize: FontSizes.title,
     fontWeight: FontWeights.extraBold,
     letterSpacing: -0.5,
   },
   roleToggleContainer: {
     flexDirection: 'row',
-    backgroundColor: Colors.inputBackground,
+    backgroundColor: colors.inputBackground,
     borderRadius: 12,
     padding: 4,
     marginBottom: 24,
@@ -54,7 +53,7 @@ export const registerStyles = StyleSheet.create({
     borderRadius: 8,
   },
   roleToggleActive: {
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -64,10 +63,10 @@ export const registerStyles = StyleSheet.create({
   roleToggleText: {
     fontSize: FontSizes.medium,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   roleToggleTextActive: {
-    color: Colors.primary,
+    color: colors.primary,
   },
   errorText: {
     color: '#ff4d4f',
@@ -95,19 +94,19 @@ export const registerStyles = StyleSheet.create({
   imagePickerLabel: {
     fontSize: FontSizes.medium,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 8,
   },
   imagePickerButton: {
-    backgroundColor: Colors.inputBackground,
+    backgroundColor: colors.inputBackground,
     borderWidth: 1,
-    borderColor: Colors.inputBorder,
+    borderColor: colors.inputBorder,
     borderRadius: 8,
     paddingVertical: 14,
     alignItems: 'center',
   },
   imagePickerButtonText: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontSize: FontSizes.body,
   },
   imagePreviewContainer: {
@@ -119,6 +118,6 @@ export const registerStyles = StyleSheet.create({
     height: 100,
     borderRadius: 50,
     borderWidth: 2,
-    borderColor: Colors.primary,
+    borderColor: colors.primary,
   },
 });

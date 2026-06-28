@@ -1,11 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const styles = StyleSheet.create({
+export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
   },
   header: {
     flexDirection: 'row',
@@ -14,7 +13,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.inputBackground,
+    borderBottomColor: colors.inputBackground,
   },
   backButton: {
     padding: 4,
@@ -22,7 +21,7 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: FontSizes.large,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   emptyContent: {
     flex: 1,
@@ -33,12 +32,12 @@ export const styles = StyleSheet.create({
   title: {
     fontSize: FontSizes.title,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginTop: 16,
   },
   subtitle: {
     fontSize: FontSizes.body,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 8,
   },
   listContent: {

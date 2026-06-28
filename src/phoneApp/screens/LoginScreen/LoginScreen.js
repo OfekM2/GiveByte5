@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { loginStyles } from './LoginScreen.styles';
+import { createLoginStyles } from './LoginScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
 import { login } from '../../services/api';
-import { Colors } from '../../constants/colors';
 
 export default function LoginScreen({ navigation }) {
+  const { colors } = useTheme();
+  const loginStyles = createLoginStyles(colors);
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
@@ -26,7 +29,7 @@ export default function LoginScreen({ navigation }) {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.white }}>
       <View style={loginStyles.container}>
         {/* Top Header */}
         <View style={loginStyles.header}>

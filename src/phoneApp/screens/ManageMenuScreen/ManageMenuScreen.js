@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { styles } from './ManageMenuScreen.styles';
+import { createStyles } from './ManageMenuScreen.styles';
 import { fetchRestaurantProducts, deleteProduct } from '../../services/api';
-import { Colors } from '../../constants/colors';
 
 export default function ManageMenuScreen({ route, navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const { restaurantId, restaurantName } = route.params;
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -65,7 +68,7 @@ export default function ManageMenuScreen({ route, navigation }) {
           style={styles.actionButton}
           onPress={() => navigation.navigate('RegisterMenuItem', { restaurantId, product: item })}
         >
-          <Ionicons name="pencil" size={20} color={Colors.textDark} />
+          <Ionicons name="pencil" size={20} color={colors.textDark} />
           <Text style={styles.actionText}>Edit</Text>
         </TouchableOpacity>
         <TouchableOpacity 
@@ -83,18 +86,18 @@ export default function ManageMenuScreen({ route, navigation }) {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
+          <Ionicons name="arrow-back" size={24} color={colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{restaurantName} Menu</Text>
       </View>
 
       {loading ? (
         <View style={styles.centeredState}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : products.length === 0 ? (
         <View style={styles.centeredState}>
-          <Ionicons name="fast-food-outline" size={48} color={Colors.textSecondary} />
+          <Ionicons name="fast-food-outline" size={48} color={colors.textSecondary} />
           <Text style={styles.stateText}>No items on the menu yet.</Text>
         </View>
       ) : (
@@ -110,7 +113,7 @@ export default function ManageMenuScreen({ route, navigation }) {
         style={styles.floatingButton}
         onPress={() => navigation.navigate('RegisterMenuItem', { restaurantId })}
       >
-        <Ionicons name="add" size={32} color={Colors.white} />
+        <Ionicons name="add" size={32} color={colors.white} />
       </TouchableOpacity>
     </SafeAreaView>
   );

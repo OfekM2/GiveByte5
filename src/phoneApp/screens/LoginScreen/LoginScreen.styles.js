@@ -1,11 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const loginStyles = StyleSheet.create({
+export const createLoginStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     paddingHorizontal: 24,
     paddingTop: 16,
   },
@@ -23,7 +22,7 @@ export const loginStyles = StyleSheet.create({
     padding: 8,
   },
   switchPageText: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontSize: FontSizes.small,
     fontWeight: FontWeights.semiBold,
   },
@@ -36,7 +35,7 @@ export const loginStyles = StyleSheet.create({
   title: {
     textAlign: 'center',
     marginBottom: 40,
-    color: Colors.primary,
+    color: colors.primary,
     fontSize: FontSizes.title,
     fontWeight: FontWeights.extraBold,
     letterSpacing: -0.5,

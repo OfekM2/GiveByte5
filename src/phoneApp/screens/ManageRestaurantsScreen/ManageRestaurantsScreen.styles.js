@@ -1,8 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const styles = StyleSheet.create({
+export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8f9fa',
@@ -13,7 +12,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderBottomWidth: 1,
     borderBottomColor: '#f1f3f5',
     elevation: 2,
@@ -25,13 +24,13 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   listContainer: {
     paddingBottom: 24,
   },
   restaurantCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 16,
     marginHorizontal: 16,
@@ -60,11 +59,11 @@ export const styles = StyleSheet.create({
   restaurantName: {
     fontSize: 16,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   restaurantCategory: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   actionsRow: {
@@ -80,18 +79,18 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     marginHorizontal: 4,
     borderRadius: 8,
-    backgroundColor: Colors.inputBackground,
+    backgroundColor: colors.inputBackground,
   },
   actionButtonPrimary: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
   },
   actionText: {
     fontSize: 13,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   actionTextPrimary: {
-    color: Colors.white,
+    color: colors.white,
   },
   actionTextDanger: {
     color: '#ef4444',
@@ -104,7 +103,7 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 12,
   },
   floatingButton: {
@@ -114,7 +113,7 @@ export const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 5,

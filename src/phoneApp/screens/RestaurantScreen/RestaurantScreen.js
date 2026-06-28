@@ -1,15 +1,18 @@
 import React, { useState, useEffect, useContext } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import {View, Text, Image, TouchableOpacity, FlatList, ScrollView, ActivityIndicator} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { styles } from './RestaurantScreen.styles';
+import { createStyles } from './RestaurantScreen.styles';
 import { fetchRestaurantProducts, recordProductView } from '../../services/api';
-import { Colors } from '../../constants/colors';
 import { CartContext } from '../../context/CartContext';
 
 const CATEGORIES = ['Full Menu', 'Main', 'Side', 'Drink', 'Dessert'];
 
 export default function RestaurantScreen({ route, navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const { restaurant } = route.params;
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -54,7 +57,7 @@ export default function RestaurantScreen({ route, navigation }) {
           style={styles.backButton} 
           onPress={() => navigation.goBack()}
         >
-          <Ionicons name="chevron-back" size={24} color={Colors.textDark} />
+          <Ionicons name="chevron-back" size={24} color={colors.textDark} />
         </TouchableOpacity>
       </View>
 
@@ -67,7 +70,7 @@ export default function RestaurantScreen({ route, navigation }) {
           <Text style={styles.metaText}>{restaurant.deliveryFee === 0 ? 'Free Delivery' : `₪${restaurant.deliveryFee}`}</Text>
           <Text style={styles.metaText}>•</Text>
           <View style={styles.ratingContainer}>
-            <Ionicons name="star" size={14} color={Colors.ratingGold} />
+            <Ionicons name="star" size={14} color={colors.ratingGold} />
             <Text style={styles.ratingText}>{restaurant.rating}</Text>
           </View>
         </View>
@@ -108,7 +111,7 @@ export default function RestaurantScreen({ route, navigation }) {
         {item.image ? (
           <Image source={{ uri: item.image }} style={styles.productImage} />
         ) : (
-          <View style={[styles.productImage, { backgroundColor: Colors.inputBackground }]} />
+          <View style={[styles.productImage, { backgroundColor: colors.inputBackground }]} />
         )}
         <TouchableOpacity 
           style={styles.addButton}
@@ -123,7 +126,7 @@ export default function RestaurantScreen({ route, navigation }) {
             });
           }}
         >
-          <Ionicons name="add" size={20} color={Colors.white} />
+          <Ionicons name="add" size={20} color={colors.white} />
         </TouchableOpacity>
       </View>
     </View>
@@ -133,7 +136,7 @@ export default function RestaurantScreen({ route, navigation }) {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -145,7 +148,7 @@ export default function RestaurantScreen({ route, navigation }) {
         <View style={styles.centerContainer}>
           <Text style={{ color: 'red' }}>Error: {error}</Text>
           <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginTop: 20 }}>
-            <Text style={{ color: Colors.primary }}>Go Back</Text>
+            <Text style={{ color: colors.primary }}>Go Back</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -168,10 +171,10 @@ export default function RestaurantScreen({ route, navigation }) {
         <View style={styles.floatingButtonContainer}>
           <TouchableOpacity 
             style={styles.floatingButton}
-            onPress={() => navigation.navigate('Cart')}
+            onPress={() => navigation.navigate('CustomerTabs', { screen: 'Cart' })}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Ionicons name="cart-outline" size={24} color={Colors.white} />
+              <Ionicons name="cart-outline" size={24} color={colors.white} />
               <Text style={[styles.floatingButtonText, { marginLeft: 10 }]}>{totalItems}</Text>
             </View>
             <Text style={styles.floatingButtonText}>View Cart</Text>

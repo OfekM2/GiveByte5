@@ -1,15 +1,18 @@
 import React, { useContext, useState } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, FlatList, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../../constants/colors';
 import { CartContext } from '../../context/CartContext';
 import { calculateCartTotals, processCheckout } from '../../utils/cartUtils';
 import CartItem from '../../components/CartItem';
 import CartFooter from '../../components/CartFooter';
-import { styles } from './CartScreen.styles';
+import { createStyles } from './CartScreen.styles';
 
 export default function CartScreen({ navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const { cartItems, updateQuantity, removeFromCart, clearCart } = useContext(CartContext);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
@@ -37,7 +40,7 @@ export default function CartScreen({ navigation }) {
       {/* Navigation Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Ionicons name="close" size={28} color={Colors.textDark} />
+          <Ionicons name="close" size={28} color={colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Your Order</Text>
         <View style={{ width: 28 }} />
@@ -45,7 +48,7 @@ export default function CartScreen({ navigation }) {
 
       {cartItems.length === 0 ? (
         <View style={styles.emptyContent}>
-          <Ionicons name="cart-outline" size={64} color={Colors.placeholder} />
+          <Ionicons name="cart-outline" size={64} color={colors.placeholder} />
           <Text style={styles.title}>Cart is empty</Text>
           <Text style={styles.subtitle}>Add some items from a restaurant</Text>
         </View>

@@ -1,8 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const styles = StyleSheet.create({
+export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8f9fa',
@@ -13,7 +12,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderBottomWidth: 1,
     borderBottomColor: '#f1f3f5',
     elevation: 2,
@@ -28,7 +27,7 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   scrollContainer: {
     flex: 1,
@@ -39,7 +38,7 @@ export const styles = StyleSheet.create({
   
   // Profile card wrapper
   profileCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 24,
     margin: 16,
@@ -59,18 +58,18 @@ export const styles = StyleSheet.create({
     height: 100,
     borderRadius: 50,
     borderWidth: 3,
-    borderColor: Colors.primary,
+    borderColor: colors.primary,
     backgroundColor: '#e9ecef',
   },
   name: {
     fontSize: 22,
     fontWeight: FontWeights.extraBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     textAlign: 'center',
   },
   username: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
     textAlign: 'center',
   },
@@ -95,7 +94,7 @@ export const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   badgeTextCustomer: {
-    color: Colors.primary,
+    color: colors.primary,
   },
   badgeTextAdmin: {
     color: '#ef4444',
@@ -130,13 +129,13 @@ export const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: FontSizes.small,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 2,
   },
   infoValue: {
     fontSize: 15,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   
   // Log Out button
@@ -170,7 +169,7 @@ export const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 12,
   },
 });

@@ -1,8 +1,8 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { View, Text, FlatList, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
-import { homeStyles } from '../screens/HomeScreen/HomeScreen.styles';
+import { createHomeStyles } from '../screens/HomeScreen/HomeScreen.styles';
 import CategoryCarousel from './CategoryCarousel';
 import RestaurantCard from './RestaurantCard';
 import { filterByCategory } from '../utils/restaurantUtils';
@@ -17,6 +17,9 @@ export default function DefaultHomeFeed({
   onRestaurantPress,
   onClearCategory,
 }) {
+  const { colors } = useTheme();
+  const homeStyles = createHomeStyles(colors);
+
   const filteredRestaurants = filterByCategory(restaurants, selectedCategory);
 
   const renderRestaurantCard = ({ item }) => (
@@ -52,14 +55,14 @@ export default function DefaultHomeFeed({
       {/* Loading state */}
       {isLoading && (
         <View style={homeStyles.centeredState}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       )}
 
       {/* Error state */}
       {!isLoading && !!error && (
         <View style={homeStyles.centeredState}>
-          <Ionicons name="cloud-offline-outline" size={48} color={Colors.textSecondary} />
+          <Ionicons name="cloud-offline-outline" size={48} color={colors.textSecondary} />
           <Text style={homeStyles.stateText}>Could not load restaurants</Text>
         </View>
       )}

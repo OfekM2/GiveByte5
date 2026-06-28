@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
+import { createStyles } from './RegisterRestaurantScreen.styles';
 import { Picker } from '@react-native-picker/picker';
 import { styles } from './RegisterRestaurantScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
 import { createRestaurant, updateRestaurant } from '../../services/api';
-import { Colors } from '../../constants/colors';
 
 const availableCategories = ['Italian', 'Mexican', 'Sushi', 'Burger', 'Wine Bar', 'French', 'Indian', 'Chinese', 'Thai', 'Greek', 'Steakhouse', 'Seafood', 'Bakery & Cafe', 'Pizzeria', 'BBQ'];
 
 export default function RegisterRestaurantScreen({ route, navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const existingRestaurant = route.params?.restaurant;
   const isEditing = !!existingRestaurant;
 
@@ -113,7 +117,7 @@ export default function RegisterRestaurantScreen({ route, navigation }) {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
+          <Ionicons name="arrow-back" size={24} color={colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{isEditing ? 'Edit Restaurant' : 'Add Restaurant'}</Text>
       </View>
@@ -208,7 +212,7 @@ export default function RegisterRestaurantScreen({ route, navigation }) {
         </View>
 
         {loading ? (
-          <ActivityIndicator size="large" color={Colors.primary} style={{ marginTop: 20 }} />
+          <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 20 }} />
         ) : (
           <PrimaryButton title={isEditing ? 'Save Changes' : 'Create Restaurant'} onPress={handleSubmit} />
         )}

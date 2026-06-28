@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import {
   View,
   Text,
@@ -9,11 +10,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
-import { registerStyles } from './RegisterScreen.styles';
+import { createRegisterStyles } from './RegisterScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
 import { register } from '../../services/api';
-import { Colors } from '../../constants/colors';
 import {
   validateEmail,
   validatePassword,
@@ -25,6 +25,9 @@ import {
  * Mirrors the web RegisterPage but removes the customer/business-owner toggle.
  */
 export default function RegisterScreen({ navigation }) {
+  const { colors } = useTheme();
+  const registerStyles = createRegisterStyles(colors);
+
   const [formData, setFormData] = useState({
     username: '',
     password: '',
@@ -148,7 +151,7 @@ export default function RegisterScreen({ navigation }) {
   // --- render ------------------------------------------------------------
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.white }}>
       {/* Header */}
       <View style={registerStyles.header}>
         <Image
@@ -348,7 +351,7 @@ export default function RegisterScreen({ navigation }) {
         {loading ? (
           <ActivityIndicator
             size="large"
-            color={Colors.primary}
+            color={colors.primary}
             style={{ marginTop: 20 }}
           />
         ) : (

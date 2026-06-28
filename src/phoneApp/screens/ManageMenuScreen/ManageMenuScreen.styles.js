@@ -1,8 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const styles = StyleSheet.create({
+export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8f9fa',
@@ -12,7 +11,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderBottomWidth: 1,
     borderBottomColor: '#f1f3f5',
     elevation: 2,
@@ -28,14 +27,14 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   listContainer: {
     paddingBottom: 24,
   },
   productCard: {
     flexDirection: 'row',
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 12,
     marginHorizontal: 16,
@@ -60,17 +59,17 @@ export const styles = StyleSheet.create({
   productName: {
     fontSize: 16,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   productType: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   productPrice: {
     fontSize: 15,
     fontWeight: FontWeights.bold,
-    color: Colors.primary,
+    color: colors.primary,
     marginTop: 4,
   },
   actionContainer: {
@@ -86,7 +85,7 @@ export const styles = StyleSheet.create({
   actionText: {
     fontSize: 12,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginTop: 2,
   },
   actionTextDanger: {
@@ -100,7 +99,7 @@ export const styles = StyleSheet.create({
   },
   stateText: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 12,
   },
   floatingButton: {
@@ -110,7 +109,7 @@ export const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 5,

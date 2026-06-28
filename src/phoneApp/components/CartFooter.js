@@ -1,9 +1,12 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
-import { Colors } from '../constants/colors';
 import { FontSizes, FontWeights } from '../constants/typography';
 
 export default function CartFooter({ totals, isCheckingOut, onCheckout }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const { itemsSubtotal, totalDeliveryFee, totalPrice } = totals;
 
   return (
@@ -29,7 +32,7 @@ export default function CartFooter({ totals, isCheckingOut, onCheckout }) {
         disabled={isCheckingOut}
       >
         {isCheckingOut ? (
-          <ActivityIndicator color={Colors.white} />
+          <ActivityIndicator color={colors.white} />
         ) : (
           <Text style={styles.checkoutText}>Checkout • ₪{totalPrice.toFixed(2)}</Text>
         )}
@@ -38,12 +41,12 @@ export default function CartFooter({ totals, isCheckingOut, onCheckout }) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   footer: {
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: Colors.inputBackground,
-    backgroundColor: Colors.white,
+    borderTopColor: colors.inputBackground,
+    backgroundColor: colors.white,
   },
   summaryRow: {
     flexDirection: 'row',
@@ -52,7 +55,7 @@ const styles = StyleSheet.create({
   },
   summaryText: {
     fontSize: FontSizes.body,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   totalRow: {
     marginTop: 8,
@@ -61,19 +64,19 @@ const styles = StyleSheet.create({
   totalText: {
     fontSize: FontSizes.large,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   checkoutButton: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
   },
   checkoutButtonDisabled: {
-    backgroundColor: Colors.placeholder,
+    backgroundColor: colors.placeholder,
   },
   checkoutText: {
-    color: Colors.white,
+    color: colors.white,
     fontSize: FontSizes.body,
     fontWeight: FontWeights.bold,
   },
