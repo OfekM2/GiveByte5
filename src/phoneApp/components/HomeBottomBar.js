@@ -5,12 +5,9 @@ import { Colors } from '../constants/colors';
 import { homeStyles } from '../screens/HomeScreen/HomeScreen.styles';
 import SearchBar from './SearchBar';
 
-export default function HomeBottomBar({ searchQuery, onSearchChange, onOrdersPress }) {
+export default function HomeBottomBar({ searchQuery, onSearchChange }) {
   return (
     <View style={homeStyles.floatingBar}>
-      <TouchableOpacity style={homeStyles.ordersButton} onPress={onOrdersPress}>
-        <Ionicons name="basket-outline" size={22} color={Colors.white} />
-      </TouchableOpacity>
       <SearchBar
         placeholder="Search restaurants or food"
         value={searchQuery}

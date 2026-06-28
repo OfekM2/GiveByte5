@@ -70,25 +70,11 @@ export const homeStyles = StyleSheet.create({
   // ── Floating Bottom Bar ──
   floatingBar: {
     position: 'absolute',
-    bottom: 30,
+    bottom: 16,
     left: 16,
     right: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-  },
-  ordersButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: Colors.floatingButton,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 5,
   },
 
   // ── Loading / Error / Empty States ──

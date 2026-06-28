@@ -35,6 +35,7 @@ export default function RegisterScreen({ navigation }) {
     addressX: '',
     addressY: '',
     image: '',
+    role: 'customer',
   });
 
   const [fieldErrors, setFieldErrors] = useState({});
@@ -105,7 +106,7 @@ export default function RegisterScreen({ navigation }) {
           y: Number(formData.addressY),
         },
         image: formData.image,
-        role: 'customer',
+        role: formData.role,
       });
 
       // Registration succeeded – navigate to Login
@@ -172,6 +173,42 @@ export default function RegisterScreen({ navigation }) {
         keyboardShouldPersistTaps="handled"
       >
         <Text style={registerStyles.title}>Create Account</Text>
+
+        {/* Role Toggle */}
+        <View style={registerStyles.roleToggleContainer}>
+          <TouchableOpacity
+            style={[
+              registerStyles.roleToggleButton,
+              formData.role === 'customer' && registerStyles.roleToggleActive,
+            ]}
+            onPress={() => handleFieldChange('role', 'customer')}
+          >
+            <Text
+              style={[
+                registerStyles.roleToggleText,
+                formData.role === 'customer' && registerStyles.roleToggleTextActive,
+              ]}
+            >
+              Customer
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              registerStyles.roleToggleButton,
+              formData.role === 'owner' && registerStyles.roleToggleActive,
+            ]}
+            onPress={() => handleFieldChange('role', 'owner')}
+          >
+            <Text
+              style={[
+                registerStyles.roleToggleText,
+                formData.role === 'owner' && registerStyles.roleToggleTextActive,
+              ]}
+            >
+              Business Owner
+            </Text>
+          </TouchableOpacity>
+        </View>
 
         {!!errorMessage && (
           <Text style={registerStyles.errorText}>{errorMessage}</Text>
