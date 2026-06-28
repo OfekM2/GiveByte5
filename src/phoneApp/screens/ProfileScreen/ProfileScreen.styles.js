@@ -4,7 +4,7 @@ import { FontSizes, FontWeights } from '../../constants/typography';
 export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: colors.background,
   },
   header: {
     flexDirection: 'row',
@@ -12,9 +12,9 @@ export const createStyles = (colors) => StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    backgroundColor: colors.white,
+    backgroundColor: colors.background,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f3f5',
+    borderBottomColor: colors.inputBorder,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -38,7 +38,7 @@ export const createStyles = (colors) => StyleSheet.create({
   
   // Profile card wrapper
   profileCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.searchBackground,
     borderRadius: 16,
     padding: 24,
     margin: 16,
@@ -59,7 +59,7 @@ export const createStyles = (colors) => StyleSheet.create({
     borderRadius: 50,
     borderWidth: 3,
     borderColor: colors.primary,
-    backgroundColor: '#e9ecef',
+    backgroundColor: colors.inputBorder,
   },
   name: {
     fontSize: 22,
@@ -104,7 +104,7 @@ export const createStyles = (colors) => StyleSheet.create({
   divider: {
     width: '100%',
     height: 1,
-    backgroundColor: '#f1f3f5',
+    backgroundColor: colors.inputBorder,
     marginVertical: 20,
   },
   infoSection: {
@@ -119,7 +119,7 @@ export const createStyles = (colors) => StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#f1f3f5',
+    backgroundColor: colors.searchBackground,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
@@ -143,8 +143,8 @@ export const createStyles = (colors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff0f0',
-    borderColor: '#ffd8d8',
+    backgroundColor: colors.searchBackground,
+    borderColor: '#ef4444',
     borderWidth: 1,
     borderRadius: 12,
     paddingVertical: 14,

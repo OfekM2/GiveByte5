@@ -171,7 +171,7 @@ export default function RestaurantScreen({ route, navigation }) {
         <View style={styles.floatingButtonContainer}>
           <TouchableOpacity 
             style={styles.floatingButton}
-            onPress={() => navigation.navigate('CustomerTabs', { screen: 'Cart' })}
+            onPress={() => navigation.navigate('Cart')}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Ionicons name="cart-outline" size={24} color={colors.white} />

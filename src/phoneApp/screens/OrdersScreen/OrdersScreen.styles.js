@@ -4,7 +4,7 @@ import { FontSizes, FontWeights } from '../../constants/typography';
 export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: colors.background,
   },
   header: {
     flexDirection: 'row',
@@ -12,9 +12,9 @@ export const createStyles = (colors) => StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    backgroundColor: colors.white,
+    backgroundColor: colors.background,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f3f5',
+    borderBottomColor: colors.inputBorder,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -37,7 +37,7 @@ export const createStyles = (colors) => StyleSheet.create({
   
   // Order Card
   orderCard: {
-    backgroundColor: colors.white,
+    backgroundColor: colors.searchBackground,
     borderRadius: 16,
     padding: 16,
     marginHorizontal: 16,
@@ -54,7 +54,7 @@ export const createStyles = (colors) => StyleSheet.create({
     justifyContent: 'space-between',
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f3f5',
+    borderBottomColor: colors.inputBorder,
   },
   restaurantInfo: {
     flexDirection: 'row',
@@ -65,7 +65,7 @@ export const createStyles = (colors) => StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#e9ecef',
+    backgroundColor: colors.inputBorder,
     marginRight: 12,
   },
   restaurantName: {
@@ -96,7 +96,7 @@ export const createStyles = (colors) => StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#f1f3f5',
+    borderTopColor: colors.inputBorder,
   },
   priceContainer: {
     flexDirection: 'row',
