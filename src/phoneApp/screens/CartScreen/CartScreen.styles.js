@@ -4,7 +4,7 @@ import { FontSizes, FontWeights } from '../../constants/typography';
 export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.white,
+    backgroundColor: colors.background,
   },
   header: {
     flexDirection: 'row',
@@ -16,6 +16,9 @@ export const createStyles = (colors) => StyleSheet.create({
     borderBottomColor: colors.inputBackground,
   },
   backButton: {
+    padding: 4,
+  },
+  ordersButton: {
     padding: 4,
   },
   headerTitle: {

@@ -43,7 +43,9 @@ export default function CartScreen({ navigation }) {
           <Ionicons name="close" size={28} color={colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Your Order</Text>
-        <View style={{ width: 28 }} />
+        <TouchableOpacity style={styles.ordersButton} onPress={() => navigation.navigate('Orders')}>
+          <Ionicons name="receipt-outline" size={24} color={colors.textDark} />
+        </TouchableOpacity>
       </View>
 
       {cartItems.length === 0 ? (

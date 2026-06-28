@@ -82,12 +82,12 @@ export const createStyles = (colors) => StyleSheet.create({
     color: colors.white,
   },
   productList: {
-    paddingHorizontal: 20,
     paddingBottom: 100, // Space for floating button
   },
   productItem: {
     flexDirection: 'row',
     paddingVertical: 15,
+    paddingHorizontal: 20,
     borderBottomWidth: 1,
     borderBottomColor: colors.inputBackground,
     justifyContent: 'space-between',
