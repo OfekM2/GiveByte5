@@ -1,5 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
 import { CartContext } from '../../context/CartContext';

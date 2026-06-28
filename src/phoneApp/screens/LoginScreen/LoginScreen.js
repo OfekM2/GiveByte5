@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Image, SafeAreaView } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { loginStyles } from './LoginScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
@@ -34,7 +35,7 @@ export default function LoginScreen({ navigation }) {
             style={loginStyles.logo} 
             resizeMode="contain" 
           />
-          <TouchableOpacity style={loginStyles.switchPageBtn}>
+          <TouchableOpacity style={loginStyles.switchPageBtn} onPress={() => navigation.navigate('Register')}>
             <Text style={loginStyles.switchPageText}>New to us? Sign Up</Text>
           </TouchableOpacity>
         </View>

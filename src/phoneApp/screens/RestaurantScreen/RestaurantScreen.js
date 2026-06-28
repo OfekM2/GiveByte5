@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
-import {View, Text, Image, TouchableOpacity, FlatList, ScrollView, ActivityIndicator, SafeAreaView} from 'react-native';
+import {View, Text, Image, TouchableOpacity, FlatList, ScrollView, ActivityIndicator} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { styles } from './RestaurantScreen.styles';
 import { fetchRestaurantProducts, recordProductView } from '../../services/api';

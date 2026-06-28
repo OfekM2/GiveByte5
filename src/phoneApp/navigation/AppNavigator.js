@@ -4,6 +4,7 @@ import { CartProvider } from '../context/CartContext';
 
 // Screens
 import LoginScreen from '../screens/LoginScreen/LoginScreen';
+import RegisterScreen from '../screens/RegisterScreen/RegisterScreen';
 import HomeScreen from '../screens/HomeScreen/HomeScreen';
 import OrdersScreen from '../screens/OrdersScreen/OrdersScreen';
 import CartScreen from '../screens/CartScreen/CartScreen';
@@ -37,6 +38,7 @@ export default function AppNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Login" component={LoginScreen} />
+      <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="Main" component={MainStack} />
     </Stack.Navigator>
   );

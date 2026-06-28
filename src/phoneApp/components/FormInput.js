@@ -3,7 +3,7 @@ import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { Colors } from '../constants/colors';
 import { FontSizes, FontWeights } from '../constants/typography';
 
-export default function FormInput({ label, value, onChangeText, placeholder, secureTextEntry, autoCapitalize }) {
+export default function FormInput({ label, value, onChangeText, placeholder, secureTextEntry, autoCapitalize, keyboardType }) {
   return (
     <View style={styles.inputContainer}>
       <Text style={styles.label}>{label}</Text>
@@ -15,6 +15,7 @@ export default function FormInput({ label, value, onChangeText, placeholder, sec
         placeholderTextColor={Colors.placeholder}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
+        keyboardType={keyboardType}
       />
     </View>
   );
