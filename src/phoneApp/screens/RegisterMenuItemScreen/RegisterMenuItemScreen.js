@@ -2,12 +2,15 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
+import { Picker } from '@react-native-picker/picker';
 import { Ionicons } from '@expo/vector-icons';
 import { styles } from './RegisterMenuItemScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
 import { createProduct, updateProduct } from '../../services/api';
 import { Colors } from '../../constants/colors';
+
+const availableCategories = ['Main', 'Appetizer', 'Dessert', 'Drink', 'Special'];
 
 export default function RegisterMenuItemScreen({ route, navigation }) {
   const { restaurantId, product } = route.params;
@@ -116,12 +119,21 @@ export default function RegisterMenuItemScreen({ route, navigation }) {
         />
         {!!fieldErrors.name && <Text style={styles.fieldErrorText}>{fieldErrors.name}</Text>}
 
-        <FormInput
-          label="Type/Category"
-          value={formData.type}
-          onChangeText={v => handleFieldChange('type', v)}
-          placeholder="e.g. Main Course, Dessert"
-        />
+        <View style={styles.pickerContainer}>
+          <Text style={styles.pickerLabel}>Type/Category</Text>
+          <View style={styles.pickerWrapper}>
+            <Picker
+              selectedValue={formData.type}
+              onValueChange={v => handleFieldChange('type', v)}
+              style={styles.picker}
+            >
+              <Picker.Item label="Select a category" value="" color={Colors.placeholder} />
+              {availableCategories.map(cat => (
+                <Picker.Item key={cat} label={cat} value={cat} />
+              ))}
+            </Picker>
+          </View>
+        </View>
         {!!fieldErrors.type && <Text style={styles.fieldErrorText}>{fieldErrors.type}</Text>}
 
         <FormInput

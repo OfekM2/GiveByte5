@@ -58,6 +58,26 @@ export const styles = StyleSheet.create({
     paddingVertical: 14,
     alignItems: 'center',
   },
+  pickerContainer: {
+    marginBottom: 20,
+  },
+  pickerLabel: {
+    fontSize: FontSizes.medium,
+    fontWeight: FontWeights.semiBold,
+    color: Colors.textDark,
+    marginBottom: 8,
+  },
+  pickerWrapper: {
+    backgroundColor: Colors.inputBackground,
+    borderWidth: 1,
+    borderColor: Colors.inputBorder,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  picker: {
+    height: 50,
+    width: '100%',
+  },
   imagePickerButtonText: {
     color: Colors.textSecondary,
     fontSize: FontSizes.body,

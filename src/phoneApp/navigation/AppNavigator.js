@@ -113,7 +113,7 @@ function OwnerStack() {
 
 function MainRouter() {
   const user = getCurrentUser();
-  const isOwner = user && user.role === 'owner';
+  const isOwner = user && (user.role === 'owner' || user.role === 'admin');
 
   return isOwner ? <OwnerStack /> : <CustomerStack />;
 }

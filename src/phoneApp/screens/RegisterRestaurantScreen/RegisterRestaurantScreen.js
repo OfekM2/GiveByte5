@@ -3,11 +3,14 @@ import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator, Image, Ale
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
+import { Picker } from '@react-native-picker/picker';
 import { styles } from './RegisterRestaurantScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
 import { createRestaurant, updateRestaurant } from '../../services/api';
 import { Colors } from '../../constants/colors';
+
+const availableCategories = ['Italian', 'Mexican', 'Sushi', 'Burger', 'Wine Bar', 'French', 'Indian', 'Chinese', 'Thai', 'Greek', 'Steakhouse', 'Seafood', 'Bakery & Cafe', 'Pizzeria', 'BBQ'];
 
 export default function RegisterRestaurantScreen({ route, navigation }) {
   const existingRestaurant = route.params?.restaurant;
@@ -126,12 +129,21 @@ export default function RegisterRestaurantScreen({ route, navigation }) {
         />
         {!!fieldErrors.name && <Text style={styles.fieldErrorText}>{fieldErrors.name}</Text>}
 
-        <FormInput
-          label="Category"
-          value={formData.category}
-          onChangeText={v => handleFieldChange('category', v)}
-          placeholder="e.g. American, Italian"
-        />
+        <View style={styles.pickerContainer}>
+          <Text style={styles.pickerLabel}>Category</Text>
+          <View style={styles.pickerWrapper}>
+            <Picker
+              selectedValue={formData.category}
+              onValueChange={v => handleFieldChange('category', v)}
+              style={styles.picker}
+            >
+              <Picker.Item label="Select a category" value="" color={Colors.placeholder} />
+              {availableCategories.map(cat => (
+                <Picker.Item key={cat} label={cat} value={cat} />
+              ))}
+            </Picker>
+          </View>
+        </View>
         {!!fieldErrors.category && <Text style={styles.fieldErrorText}>{fieldErrors.category}</Text>}
 
         <FormInput

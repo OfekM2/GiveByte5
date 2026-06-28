@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './ManageRestaurantsPage.css';
 import Button from '../components/Button';
 
-function ManageRestaurantsPage() {
+function ManageRestaurantsPage({ user }) {
     const [restaurants, setRestaurants] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const navigate = useNavigate();
@@ -22,7 +22,11 @@ function ManageRestaurantsPage() {
 
                 if (response.ok) {
                     const data = await response.json();
-                    setRestaurants(data);
+                    let filteredData = data;
+                    if (user && user.role !== 'admin') {
+                        filteredData = data.filter(r => r.creatorId === user.id);
+                    }
+                    setRestaurants(filteredData);
                 }
                 setIsLoading(false);
             } catch (error) {
@@ -76,11 +80,13 @@ function ManageRestaurantsPage() {
                                     <h3>{restaurant.name}</h3>
                                     <p>{restaurant.category}</p>
                                 </div>
-                                <div className="restaurant-actions">
-                                    <Button variant="secondary" size="sm" onClick={() => navigate(`/manage-menu/${restaurant.id}`)}>Edit Menu</Button>
-                                    <Button variant="secondary" size="sm" onClick={() => navigate(`/edit-restaurant/${restaurant.id}`)}>Edit</Button>
-                                    <Button variant="danger" size="sm" onClick={() => handleDelete(restaurant.id)}>Delete</Button>
-                                </div>
+                                { (restaurant.creatorId === user?.id || user?.role === 'admin') && (
+                                    <div className="restaurant-actions">
+                                        <Button variant="secondary" size="sm" onClick={() => navigate(`/manage-menu/${restaurant.id}`)}>Edit Menu</Button>
+                                        <Button variant="secondary" size="sm" onClick={() => navigate(`/edit-restaurant/${restaurant.id}`)}>Edit</Button>
+                                        <Button variant="danger" size="sm" onClick={() => handleDelete(restaurant.id)}>Delete</Button>
+                                    </div>
+                                )}
                             </div>
                         ))
                     )}

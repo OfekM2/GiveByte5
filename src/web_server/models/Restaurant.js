@@ -10,7 +10,8 @@ const restaurantSchema = new mongoose.Schema({
     category:    { type: String },
     rating:      { type: Number },
     deliveryFee: { type: Number, default: 0 },
-    image:       { type: String }
+    image:       { type: String },
+    creatorId:   { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 }, {
     toJSON: {
         virtuals: true,
