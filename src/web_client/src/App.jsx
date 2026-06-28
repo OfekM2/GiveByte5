@@ -81,12 +81,12 @@ function App() {
             <Route path="/" element={<HomePage user={user} />} />
             <Route path="/restaurant/:id" element={<RestaurantPage user={user} />} />
             <Route path="/orders" element={<ProtectedRoute user={user} allowedRoles={['customer']}><OrdersHistory /></ProtectedRoute>} />
-            <Route path="/manage-restaurants" element={<ProtectedRoute user={user} allowedRoles={['owner']}><ManageRestaurantsPage /></ProtectedRoute>} />
-            <Route path="/register-restaurant" element={<ProtectedRoute user={user} allowedRoles={['owner']}><RegisterRestaurantPage /></ProtectedRoute>} />
-            <Route path="/edit-restaurant/:id" element={<ProtectedRoute user={user} allowedRoles={['owner']}><RegisterRestaurantPage /></ProtectedRoute>} />
-            <Route path="/manage-menu/:restaurantId" element={<ProtectedRoute user={user} allowedRoles={['owner']}><ManageMenuPage /></ProtectedRoute>} />
-            <Route path="/register-menu-item/:restaurantId" element={<ProtectedRoute user={user} allowedRoles={['owner']}><RegisterMenuItemPage /></ProtectedRoute>} />
-            <Route path="/edit-menu-item/:restaurantId/:productId" element={<ProtectedRoute user={user} allowedRoles={['owner']}><RegisterMenuItemPage /></ProtectedRoute>} />
+            <Route path="/manage-restaurants" element={<ProtectedRoute user={user} allowedRoles={['owner', 'admin']}><ManageRestaurantsPage user={user} /></ProtectedRoute>} />
+            <Route path="/register-restaurant" element={<ProtectedRoute user={user} allowedRoles={['owner', 'admin']}><RegisterRestaurantPage user={user} /></ProtectedRoute>} />
+            <Route path="/edit-restaurant/:id" element={<ProtectedRoute user={user} allowedRoles={['owner', 'admin']}><RegisterRestaurantPage user={user} /></ProtectedRoute>} />
+            <Route path="/manage-menu/:restaurantId" element={<ProtectedRoute user={user} allowedRoles={['owner', 'admin']}><ManageMenuPage user={user} /></ProtectedRoute>} />
+            <Route path="/register-menu-item/:restaurantId" element={<ProtectedRoute user={user} allowedRoles={['owner', 'admin']}><RegisterMenuItemPage user={user} /></ProtectedRoute>} />
+            <Route path="/edit-menu-item/:restaurantId/:productId" element={<ProtectedRoute user={user} allowedRoles={['owner', 'admin']}><RegisterMenuItemPage user={user} /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute user={user} allowedRoles={['customer']}><UserProfile user={user}/></ProtectedRoute>} />
           </Route>
 

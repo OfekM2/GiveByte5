@@ -38,6 +38,26 @@ const users = [
     address: { x: 32.07, y: 34.77 },
     image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin',
     role: 'admin'
+  },
+  {
+    username: 'owner1',
+    password: 'Owner1234',
+    name: 'First Owner',
+    phoneNumber: '0501111111',
+    email: 'owner1@example.com',
+    address: { x: 32.08, y: 34.78 },
+    image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=owner1',
+    role: 'owner'
+  },
+  {
+    username: 'owner2',
+    password: 'Owner2222',
+    name: 'Second Owner',
+    phoneNumber: '0502222222',
+    email: 'owner2@example.com',
+    address: { x: 32.07, y: 34.77 },
+    image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=owner2',
+    role: 'owner'
   }
 ];
 
@@ -160,8 +180,15 @@ async function seed() {
   const createdUsers = await User.insertMany(users);
   console.log(`Inserted ${createdUsers.length} users.`);
 
+  const owner1 = createdUsers.find(u => u.username === 'owner1');
+  const owner2 = createdUsers.find(u => u.username === 'owner2');
+
+  const restaurantsWithCreator = restaurants.map((r, index) => {
+      return { ...r, creatorId: index % 2 === 0 ? owner1._id : owner2._id };
+  });
+
   // Insert restaurants
-  const createdRestaurants = await Restaurant.insertMany(restaurants);
+  const createdRestaurants = await Restaurant.insertMany(restaurantsWithCreator);
   console.log(`Inserted ${createdRestaurants.length} restaurants.`);
 
   // Insert products linked to their restaurants
