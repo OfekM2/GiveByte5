@@ -9,15 +9,18 @@ import { Colors } from '../../constants/colors';
 export default function ManageRestaurantsScreen({ navigation }) {
   const [restaurants, setRestaurants] = useState([]);
   const [loading, setLoading] = useState(true);
+  const currentUser = getCurrentUser();
 
   const loadRestaurants = async () => {
     try {
       setLoading(true);
       const data = await fetchRestaurants();
-      // For this assignment we assume the owner sees all restaurants or we filter by owner if the backend supports it.
-      // Since the backend doesn't seem to link restaurants to owners specifically in the schema provided,
-      // we'll just show all restaurants. Ideally, we filter by owner.
-      setRestaurants(data);
+      // Filter so owner only sees their own restaurants, admin sees all
+      let filteredData = data;
+      if (currentUser && currentUser.role !== 'admin') {
+          filteredData = data.filter(r => r.creatorId === currentUser.id);
+      }
+      setRestaurants(filteredData);
     } catch (err) {
       console.error(err);
       Alert.alert('Error', 'Failed to load restaurants');
@@ -64,26 +67,28 @@ export default function ManageRestaurantsScreen({ navigation }) {
         </View>
       </View>
       
-      <View style={styles.actionsRow}>
-        <TouchableOpacity 
-          style={[styles.actionButton, styles.actionButtonPrimary]}
-          onPress={() => navigation.navigate('ManageMenu', { restaurantId: item.id, restaurantName: item.name })}
-        >
-          <Text style={styles.actionTextPrimary}>Menu</Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
-          style={styles.actionButton}
-          onPress={() => navigation.navigate('RegisterRestaurant', { restaurant: item })}
-        >
-          <Text style={styles.actionText}>Edit</Text>
-        </TouchableOpacity>
-        <TouchableOpacity 
-          style={styles.actionButton}
-          onPress={() => handleDelete(item.id)}
-        >
-          <Text style={styles.actionTextDanger}>Delete</Text>
-        </TouchableOpacity>
-      </View>
+      { (item.creatorId === currentUser?.id || currentUser?.role === 'admin') && (
+        <View style={styles.actionsRow}>
+          <TouchableOpacity 
+            style={[styles.actionButton, styles.actionButtonPrimary]}
+            onPress={() => navigation.navigate('ManageMenu', { restaurantId: item.id, restaurantName: item.name })}
+          >
+            <Text style={styles.actionTextPrimary}>Menu</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionButton}
+            onPress={() => navigation.navigate('RegisterRestaurant', { restaurant: item })}
+          >
+            <Text style={styles.actionText}>Edit</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.actionButton}
+            onPress={() => handleDelete(item.id)}
+          >
+            <Text style={styles.actionTextDanger}>Delete</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 

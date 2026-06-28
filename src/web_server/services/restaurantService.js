@@ -2,8 +2,8 @@ const database = require('../repositories/database');
 
 const getAllRestaurants = () => database.getAllRestaurants();
 
-const createRestaurant = (name, address, phoneNumber, description, category, rating, deliveryFee, image) =>
-    database.addRestaurant(name, address, phoneNumber, description, category, rating, deliveryFee, image);
+const createRestaurant = (name, address, phoneNumber, description, category, rating, deliveryFee, image, creatorId) =>
+    database.addRestaurant(name, address, phoneNumber, description, category, rating, deliveryFee, image, creatorId);
 
 const getRestaurantById = (id) => database.getRestaurantById(id);
 

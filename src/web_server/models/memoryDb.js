@@ -48,11 +48,11 @@ class MemoryDb {
     // -----------------------------
     // --- Restaurants Functions ---
     // -----------------------------
-    async addRestaurant(name, address, phoneNumber, description, category, rating, deliveryFee, image) {
+    async addRestaurant(name, address, phoneNumber, description, category, rating, deliveryFee, image, creatorId) {
         const newRestaurant = await Restaurant.create({
             name,
             address: normalizeLocation(address),
-            phoneNumber, description, category, rating, deliveryFee, image
+            phoneNumber, description, category, rating, deliveryFee, image, creatorId
         });
         return newRestaurant;
     }
