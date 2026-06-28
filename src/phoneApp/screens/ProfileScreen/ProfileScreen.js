@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, ScrollView, Image, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../../constants/colors';
 import { fetchUserProfile, logout } from '../../services/api';
-import { styles } from './ProfileScreen.styles';
+import { createStyles } from './ProfileScreen.styles';
 
 export default function ProfileScreen({ navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -53,7 +56,7 @@ export default function ProfileScreen({ navigation }) {
       {/* Navigation Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
+          <Ionicons name="arrow-back" size={24} color={colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Profile</Text>
         <View style={{ width: 36 }} />
@@ -62,7 +65,7 @@ export default function ProfileScreen({ navigation }) {
       {/* Loading State */}
       {isLoading && (
         <View style={styles.centeredState}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       )}
 
@@ -103,7 +106,7 @@ export default function ProfileScreen({ navigation }) {
               {/* Email */}
               <View style={styles.infoRow}>
                 <View style={styles.infoIcon}>
-                  <Ionicons name="mail-outline" size={20} color={Colors.primary} />
+                  <Ionicons name="mail-outline" size={20} color={colors.primary} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={styles.infoLabel}>Email Address</Text>
@@ -114,7 +117,7 @@ export default function ProfileScreen({ navigation }) {
               {/* Phone */}
               <View style={styles.infoRow}>
                 <View style={styles.infoIcon}>
-                  <Ionicons name="call-outline" size={20} color={Colors.primary} />
+                  <Ionicons name="call-outline" size={20} color={colors.primary} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={styles.infoLabel}>Phone Number</Text>
@@ -125,7 +128,7 @@ export default function ProfileScreen({ navigation }) {
               {/* Address (Coordinates) */}
               <View style={styles.infoRow}>
                 <View style={styles.infoIcon}>
-                  <Ionicons name="location-outline" size={20} color={Colors.primary} />
+                  <Ionicons name="location-outline" size={20} color={colors.primary} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={styles.infoLabel}>Delivery Location Coordinates</Text>

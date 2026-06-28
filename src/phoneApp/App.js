@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { useTheme } from './context/ThemeContext';
 import { Image, StyleSheet } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import AppNavigator from './navigation/AppNavigator';
-import { Colors } from './constants/colors';
 
 export default function App() {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -42,10 +45,10 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   splashContainer: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     justifyContent: 'center',
     alignItems: 'center',
   },

@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../../constants/colors';
 import { fetchUserOrders } from '../../services/api';
-import { styles } from './OrdersScreen.styles';
+import { createStyles } from './OrdersScreen.styles';
 
 export default function OrdersScreen({ navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const [orders, setOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -93,7 +96,7 @@ export default function OrdersScreen({ navigation }) {
       {/* Navigation Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
+          <Ionicons name="arrow-back" size={24} color={colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Order History</Text>
         <View style={{ width: 36 }} />
@@ -102,7 +105,7 @@ export default function OrdersScreen({ navigation }) {
       {/* Loading State */}
       {isLoading && (
         <View style={styles.centeredState}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       )}
 

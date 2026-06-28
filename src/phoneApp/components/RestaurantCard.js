@@ -1,7 +1,7 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
 import { FontSizes, FontWeights } from '../constants/typography';
 
 /**
@@ -12,6 +12,9 @@ import { FontSizes, FontWeights } from '../constants/typography';
  * - onPress: callback when card is tapped
  */
 export default function RestaurantCard({ restaurant, distance, onPress }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const { name, category, rating, deliveryFee, image } = restaurant;
 
   // Calculate estimated delivery time from distance (same logic as web client)
@@ -46,7 +49,7 @@ export default function RestaurantCard({ restaurant, distance, onPress }) {
 
         <View style={styles.metaRow}>
           <View style={styles.ratingContainer}>
-            <Ionicons name="star" size={14} color={Colors.ratingGold} />
+            <Ionicons name="star" size={14} color={colors.ratingGold} />
             <Text style={styles.ratingText}>{rating}</Text>
           </View>
           <Text style={styles.deliveryFee}>
@@ -60,10 +63,10 @@ export default function RestaurantCard({ restaurant, distance, onPress }) {
 
 const CARD_WIDTH = 220;
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   card: {
     width: CARD_WIDTH,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderRadius: 16,
     overflow: 'hidden',
     shadowColor: '#000',
@@ -86,7 +89,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 8,
     right: 8,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -99,7 +102,7 @@ const styles = StyleSheet.create({
   timeBadgeText: {
     fontSize: 12,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   info: {
     padding: 12,
@@ -112,12 +115,12 @@ const styles = StyleSheet.create({
   name: {
     fontSize: FontSizes.body,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
     flex: 1,
   },
   category: {
     fontSize: FontSizes.small,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   metaRow: {
@@ -134,11 +137,11 @@ const styles = StyleSheet.create({
   ratingText: {
     fontSize: FontSizes.small,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   deliveryFee: {
     fontSize: FontSizes.small,
     fontWeight: FontWeights.semiBold,
-    color: Colors.primary,
+    color: colors.primary,
   },
 });

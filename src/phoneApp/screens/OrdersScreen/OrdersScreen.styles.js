@@ -1,8 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const styles = StyleSheet.create({
+export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8f9fa',
@@ -13,7 +12,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderBottomWidth: 1,
     borderBottomColor: '#f1f3f5',
     elevation: 2,
@@ -28,7 +27,7 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   
   // List spacing
@@ -38,7 +37,7 @@ export const styles = StyleSheet.create({
   
   // Order Card
   orderCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 16,
     marginHorizontal: 16,
@@ -72,12 +71,12 @@ export const styles = StyleSheet.create({
   restaurantName: {
     fontSize: 16,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
     flex: 1,
   },
   orderDate: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   
   // Items section
@@ -86,7 +85,7 @@ export const styles = StyleSheet.create({
   },
   itemRow: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   
@@ -105,13 +104,13 @@ export const styles = StyleSheet.create({
   },
   priceLabel: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginRight: 4,
   },
   priceText: {
     fontSize: 16,
     fontWeight: FontWeights.bold,
-    color: Colors.primary,
+    color: colors.primary,
   },
   
   // Status Badge
@@ -124,7 +123,7 @@ export const styles = StyleSheet.create({
   badgeText: {
     fontSize: 11,
     fontWeight: FontWeights.bold,
-    color: Colors.primary,
+    color: colors.primary,
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
@@ -144,13 +143,13 @@ export const styles = StyleSheet.create({
   stateTitle: {
     fontSize: 18,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 8,
     textAlign: 'center',
   },
   stateText: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
 });

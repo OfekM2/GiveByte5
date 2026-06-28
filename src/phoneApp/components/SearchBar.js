@@ -1,32 +1,35 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { View, TextInput, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
 import { FontSizes } from '../constants/typography';
 
 /**
  * Wolt-style search bar — a rounded input with a search icon.
  */
 export default function SearchBar({ value, onChangeText, placeholder = 'Search' }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.container}>
-      <Ionicons name="search" size={18} color={Colors.white} style={styles.icon} />
+      <Ionicons name="search" size={18} color={colors.white} style={styles.icon} />
       <TextInput
         style={styles.input}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={Colors.white}
+        placeholderTextColor={colors.white}
       />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.floatingButton,
+    backgroundColor: colors.floatingButton,
     borderRadius: 24,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -38,7 +41,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: FontSizes.body,
-    color: Colors.white,
+    color: colors.white,
     padding: 0,
   },
 });

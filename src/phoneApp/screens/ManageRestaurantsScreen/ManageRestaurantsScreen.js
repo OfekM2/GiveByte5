@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { styles } from './ManageRestaurantsScreen.styles';
+import { createStyles } from './ManageRestaurantsScreen.styles';
 import { fetchRestaurants, deleteRestaurant, getCurrentUser } from '../../services/api';
-import { Colors } from '../../constants/colors';
 
 export default function ManageRestaurantsScreen({ navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const [restaurants, setRestaurants] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -95,11 +98,11 @@ export default function ManageRestaurantsScreen({ navigation }) {
 
       {loading ? (
         <View style={styles.centeredState}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : restaurants.length === 0 ? (
         <View style={styles.centeredState}>
-          <Ionicons name="restaurant-outline" size={48} color={Colors.textSecondary} />
+          <Ionicons name="restaurant-outline" size={48} color={colors.textSecondary} />
           <Text style={styles.stateText}>You haven't added any restaurants yet.</Text>
         </View>
       ) : (
@@ -115,7 +118,7 @@ export default function ManageRestaurantsScreen({ navigation }) {
         style={styles.floatingButton}
         onPress={() => navigation.navigate('RegisterRestaurant')}
       >
-        <Ionicons name="add" size={32} color={Colors.white} />
+        <Ionicons name="add" size={32} color={colors.white} />
       </TouchableOpacity>
     </SafeAreaView>
   );

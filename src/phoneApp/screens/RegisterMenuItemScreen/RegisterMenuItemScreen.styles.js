@@ -1,12 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
 // We reuse the register restaurant styles as they are identical structurally
-export const styles = StyleSheet.create({
+export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
   },
   header: {
     flexDirection: 'row',
@@ -23,7 +22,7 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   scrollContent: {
     padding: 20,
@@ -48,19 +47,19 @@ export const styles = StyleSheet.create({
   imagePickerLabel: {
     fontSize: FontSizes.medium,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 8,
   },
   imagePickerButton: {
-    backgroundColor: Colors.inputBackground,
+    backgroundColor: colors.inputBackground,
     borderWidth: 1,
-    borderColor: Colors.inputBorder,
+    borderColor: colors.inputBorder,
     borderRadius: 8,
     paddingVertical: 14,
     alignItems: 'center',
   },
   imagePickerButtonText: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontSize: FontSizes.body,
   },
   imagePreviewContainer: {
@@ -72,6 +71,6 @@ export const styles = StyleSheet.create({
     height: 200,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.inputBorder,
+    borderColor: colors.inputBorder,
   },
 });

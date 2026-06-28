@@ -1,11 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
-export const homeStyles = StyleSheet.create({
+export const createHomeStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
   },
   scrollContent: {
     paddingBottom: 100, // Space for floating bottom bar
@@ -27,14 +26,14 @@ export const homeStyles = StyleSheet.create({
   locationText: {
     fontSize: FontSizes.medium,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginLeft: 6,
   },
   avatar: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: Colors.searchBackground,
+    backgroundColor: colors.searchBackground,
   },
 
   // ── Categories ──
@@ -55,12 +54,12 @@ export const homeStyles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontWeight: FontWeights.extraBold,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
   seeAllText: {
     fontSize: FontSizes.medium,
     fontWeight: FontWeights.semiBold,
-    color: Colors.primary,
+    color: colors.primary,
   },
   restaurantList: {
     paddingHorizontal: 16,
@@ -85,7 +84,7 @@ export const homeStyles = StyleSheet.create({
   },
   stateText: {
     fontSize: FontSizes.body,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 12,
   },
   stateEmoji: {
@@ -99,7 +98,7 @@ export const homeStyles = StyleSheet.create({
   searchResultsTitle: {
     fontSize: 16,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 16,
     paddingHorizontal: 16,
   },
@@ -109,13 +108,13 @@ export const homeStyles = StyleSheet.create({
   searchSectionTitle: {
     fontSize: 18,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 12,
     paddingHorizontal: 16,
   },
   productItem: {
     flexDirection: 'row',
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     borderRadius: 12,
     padding: 12,
     marginBottom: 12,
@@ -137,18 +136,18 @@ export const homeStyles = StyleSheet.create({
   productName: {
     fontSize: 16,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 4,
   },
   productDescription: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 6,
   },
   productPrice: {
     fontSize: 14,
     fontWeight: FontWeights.semiBold,
-    color: Colors.primary,
+    color: colors.primary,
   },
   productImage: {
     width: 70,

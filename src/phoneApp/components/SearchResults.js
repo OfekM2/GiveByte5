@@ -1,11 +1,14 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { View, Text, FlatList, ActivityIndicator, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
-import { homeStyles } from '../screens/HomeScreen/HomeScreen.styles';
+import { createHomeStyles } from '../screens/HomeScreen/HomeScreen.styles';
 import RestaurantCard from './RestaurantCard';
 
 export default function SearchResults({ query, results, isSearching, onRestaurantPress }) {
+  const { colors } = useTheme();
+  const homeStyles = createHomeStyles(colors);
+
   const renderRestaurantCard = ({ item }) => (
     <RestaurantCard
       restaurant={item}
@@ -20,14 +23,14 @@ export default function SearchResults({ query, results, isSearching, onRestauran
       {/* Loading Spinner */}
       {isSearching && (
         <View style={homeStyles.centeredState}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       )}
 
       {/* Empty State */}
       {!isSearching && results.restaurants.length === 0 && results.products.length === 0 && (
         <View style={homeStyles.centeredState}>
-          <Ionicons name="search-outline" size={48} color={Colors.textSecondary} />
+          <Ionicons name="search-outline" size={48} color={colors.textSecondary} />
           <Text style={homeStyles.stateText}>No matches found</Text>
         </View>
       )}

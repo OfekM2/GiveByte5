@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { homeStyles } from './HomeScreen.styles';
+import { createHomeStyles } from './HomeScreen.styles';
 import { categories } from '../../constants/dummyData';
 import { loadRestaurants, toggleCategory } from '../../utils/restaurantUtils';
 import { searchDatabase } from '../../services/api';
@@ -13,6 +14,9 @@ import DefaultHomeFeed from '../../components/DefaultHomeFeed';
 import SearchResults from '../../components/SearchResults';
 
 export default function HomeScreen({ navigation }) {
+  const { colors } = useTheme();
+  const homeStyles = createHomeStyles(colors);
+
   const [restaurants, setRestaurants] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -56,7 +60,7 @@ export default function HomeScreen({ navigation }) {
     <SafeAreaView style={homeStyles.container}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'height' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
       >
         <ScrollView

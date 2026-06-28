@@ -1,13 +1,12 @@
 import { StyleSheet, Dimensions } from 'react-native';
-import { Colors } from '../../constants/colors';
 import { FontSizes, FontWeights } from '../../constants/typography';
 
 const { width } = Dimensions.get('window');
 
-export const styles = StyleSheet.create({
+export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
   },
   coverImage: {
     width: '100%',
@@ -17,7 +16,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 50,
     left: 20,
-    backgroundColor: Colors.white,
+    backgroundColor: colors.white,
     width: 40,
     height: 40,
     borderRadius: 20,
@@ -32,12 +31,12 @@ export const styles = StyleSheet.create({
   restaurantInfoContainer: {
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.inputBackground,
+    borderBottomColor: colors.inputBackground,
   },
   restaurantName: {
     fontSize: FontSizes.title,
     fontWeight: FontWeights.bold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 8,
   },
   metaContainer: {
@@ -47,7 +46,7 @@ export const styles = StyleSheet.create({
   },
   metaText: {
     fontSize: FontSizes.small,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginRight: 10,
   },
   ratingContainer: {
@@ -56,7 +55,7 @@ export const styles = StyleSheet.create({
   },
   ratingText: {
     fontSize: FontSizes.small,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 4,
   },
   categoryBar: {
@@ -69,18 +68,18 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     marginRight: 10,
-    backgroundColor: Colors.inputBackground,
+    backgroundColor: colors.inputBackground,
   },
   activeCategoryTab: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
   },
   categoryTabText: {
     fontSize: FontSizes.small,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   activeCategoryTabText: {
-    color: Colors.white,
+    color: colors.white,
   },
   productList: {
     paddingHorizontal: 20,
@@ -90,7 +89,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingVertical: 15,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.inputBackground,
+    borderBottomColor: colors.inputBackground,
     justifyContent: 'space-between',
     alignItems: 'center',
   },
@@ -101,18 +100,18 @@ export const styles = StyleSheet.create({
   productName: {
     fontSize: FontSizes.body,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 4,
   },
   productDescription: {
     fontSize: FontSizes.small,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   productPrice: {
     fontSize: FontSizes.body,
     fontWeight: FontWeights.bold,
-    color: Colors.primary,
+    color: colors.primary,
   },
   productImage: {
     width: 90,
@@ -120,7 +119,7 @@ export const styles = StyleSheet.create({
     borderRadius: 12,
   },
   addButton: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     borderRadius: 20,
     width: 30,
     height: 30,
@@ -147,7 +146,7 @@ export const styles = StyleSheet.create({
     right: 20,
   },
   floatingButton: {
-    backgroundColor: Colors.floatingButton || '#1a1a1a',
+    backgroundColor: colors.floatingButton || '#1a1a1a',
     borderRadius: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -161,7 +160,7 @@ export const styles = StyleSheet.create({
     elevation: 5,
   },
   floatingButtonText: {
-    color: Colors.white,
+    color: colors.white,
     fontSize: FontSizes.body,
     fontWeight: FontWeights.semiBold,
   },

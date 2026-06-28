@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
-import { styles } from './RegisterMenuItemScreen.styles';
+import { createStyles } from './RegisterMenuItemScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
 import { createProduct, updateProduct } from '../../services/api';
-import { Colors } from '../../constants/colors';
 
 export default function RegisterMenuItemScreen({ route, navigation }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const { restaurantId, product } = route.params;
   const isEditing = !!product;
 
@@ -100,7 +103,7 @@ export default function RegisterMenuItemScreen({ route, navigation }) {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color={Colors.textDark} />
+          <Ionicons name="arrow-back" size={24} color={colors.textDark} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{isEditing ? 'Edit Item' : 'Add Item'}</Text>
       </View>
@@ -155,7 +158,7 @@ export default function RegisterMenuItemScreen({ route, navigation }) {
         </View>
 
         {loading ? (
-          <ActivityIndicator size="large" color={Colors.primary} style={{ marginTop: 20 }} />
+          <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 20 }} />
         ) : (
           <PrimaryButton title={isEditing ? 'Save Changes' : 'Create Item'} onPress={handleSubmit} />
         )}

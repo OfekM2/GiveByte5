@@ -1,9 +1,12 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
-import { Colors } from '../constants/colors';
 import { FontSizes, FontWeights } from '../constants/typography';
 
 export default function FormInput({ label, value, onChangeText, placeholder, secureTextEntry, autoCapitalize, keyboardType }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   return (
     <View style={styles.inputContainer}>
       <Text style={styles.label}>{label}</Text>
@@ -12,7 +15,7 @@ export default function FormInput({ label, value, onChangeText, placeholder, sec
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={Colors.placeholder}
+        placeholderTextColor={colors.placeholder}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
         keyboardType={keyboardType}
@@ -21,24 +24,24 @@ export default function FormInput({ label, value, onChangeText, placeholder, sec
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   inputContainer: {
     marginBottom: 20,
   },
   label: {
     fontSize: FontSizes.medium,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     marginBottom: 8,
   },
   input: {
-    backgroundColor: Colors.inputBackground,
+    backgroundColor: colors.inputBackground,
     borderWidth: 1,
-    borderColor: Colors.inputBorder,
+    borderColor: colors.inputBorder,
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: FontSizes.body,
-    color: Colors.textDark,
+    color: colors.textDark,
   },
 });

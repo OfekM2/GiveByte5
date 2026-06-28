@@ -1,6 +1,6 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
-import { Colors } from '../constants/colors';
 import { FontSizes, FontWeights } from '../constants/typography';
 
 /**
@@ -9,6 +9,9 @@ import { FontSizes, FontWeights } from '../constants/typography';
  * Uses FlatList for lazy rendering with many categories.
  */
 export default function CategoryCarousel({ categories, onSelectCategory, selectedCategory }) {
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   const renderItem = ({ item }) => {
     const isSelected = item.name === selectedCategory;
 
@@ -40,7 +43,7 @@ export default function CategoryCarousel({ categories, onSelectCategory, selecte
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors) => StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     gap: 12,
@@ -53,13 +56,13 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 16,
-    backgroundColor: Colors.searchBackground,
+    backgroundColor: colors.searchBackground,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 6,
   },
   emojiBoxSelected: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
   },
   emoji: {
     fontSize: 32,
@@ -67,11 +70,11 @@ const styles = StyleSheet.create({
   label: {
     fontSize: FontSizes.small,
     fontWeight: FontWeights.semiBold,
-    color: Colors.textDark,
+    color: colors.textDark,
     textAlign: 'center',
   },
   labelSelected: {
-    color: Colors.primary,
+    color: colors.primary,
     fontWeight: FontWeights.bold,
   },
 });
