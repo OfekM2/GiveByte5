@@ -8,6 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { createStyles } from './RegisterMenuItemScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
+import CategoryPickerModal from '../../components/CategoryPickerModal';
 import { createProduct, updateProduct } from '../../services/api';
 
 const availableCategories = ['Main', 'Appetizer', 'Dessert', 'Drink', 'Special'];
@@ -30,6 +31,7 @@ export default function RegisterMenuItemScreen({ route, navigation }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [errorMessage, setErrorMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showCategoryPicker, setShowCategoryPicker] = useState(false);
 
   const handleFieldChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -124,19 +126,23 @@ export default function RegisterMenuItemScreen({ route, navigation }) {
 
         <View style={styles.pickerContainer}>
           <Text style={styles.pickerLabel}>Type/Category</Text>
-          <View style={styles.pickerWrapper}>
-            <Picker
-              selectedValue={formData.type}
-              onValueChange={v => handleFieldChange('type', v)}
-              style={styles.picker}
-            >
-              <Picker.Item label="Select a category" value="" color={colors.placeholder} />
-              {availableCategories.map(cat => (
-                <Picker.Item key={cat} label={cat} value={cat} />
-              ))}
-            </Picker>
-          </View>
+          <TouchableOpacity 
+            style={[styles.pickerWrapper, { paddingHorizontal: 16, height: 50, justifyContent: 'center' }]}
+            onPress={() => setShowCategoryPicker(true)}
+          >
+            <Text style={{ color: formData.type ? colors.textDark : colors.placeholder, fontSize: 16 }}>
+              {formData.type || 'Select a category'}
+            </Text>
+          </TouchableOpacity>
         </View>
+
+        <CategoryPickerModal
+          visible={showCategoryPicker}
+          onClose={() => setShowCategoryPicker(false)}
+          categories={availableCategories}
+          selectedCategory={formData.type}
+          onSelect={(cat) => handleFieldChange('type', cat)}
+        />
         {!!fieldErrors.type && <Text style={styles.fieldErrorText}>{fieldErrors.type}</Text>}
 
         <FormInput

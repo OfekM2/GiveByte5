@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { FontSizes, FontWeights } from '../constants/typography';
 import { useTheme } from '../context/ThemeContext';
-import { getRecommendations, fetchRestaurants, fetchRestaurantProducts } from '../services/api';
+import { getRecommendations, fetchRestaurants, fetchRestaurantProducts, fetchUserOrders } from '../services/api';
 import { CartContext } from '../context/CartContext';
 import { MaterialIcons } from '@expo/vector-icons';
 
@@ -21,9 +21,28 @@ export default function RecommendationsCarousel() {
 
   const fetchRecommendations = async () => {
     try {
-      let targetProductId = await AsyncStorage.getItem('@last_viewed_product');
+      let targetProductId = null;
       
-      // Fallback: If no history, pick the first product from the first restaurant
+      // 1. Try to get the last order's product
+      try {
+        const orders = await fetchUserOrders();
+        if (orders && orders.length > 0) {
+          const sortedOrders = orders.sort((a, b) => new Date(b.date) - new Date(a.date));
+          const latestOrder = sortedOrders[0];
+          if (latestOrder.items && latestOrder.items.length > 0) {
+            targetProductId = latestOrder.items[0].productId || latestOrder.items[0]._id;
+          }
+        }
+      } catch (e) {
+        console.log('Could not fetch orders for recommendations:', e);
+      }
+
+      // 2. Fallback: last viewed product from AsyncStorage
+      if (!targetProductId) {
+        targetProductId = await AsyncStorage.getItem('@last_viewed_product');
+      }
+      
+      // 3. Fallback: If no history, pick the first product from the first restaurant
       if (!targetProductId) {
         const restaurants = await fetchRestaurants();
         if (restaurants && restaurants.length > 0) {
@@ -73,7 +92,16 @@ export default function RecommendationsCarousel() {
       </View>
       <TouchableOpacity 
         style={[styles.addButton, { backgroundColor: colors.primary }]}
-        onPress={() => addToCart({ ...item })}
+        onPress={() => {
+          const resObj = item.restaurantId || {};
+          const rId = resObj._id || resObj.id || item.restaurantId;
+          const dFee = resObj.deliveryFee || 0;
+          addToCart({ 
+            ...item,
+            restaurantId: rId,
+            deliveryFee: dFee
+          });
+        }}
       >
         <MaterialIcons name="add" size={20} color={colors.white} />
       </TouchableOpacity>

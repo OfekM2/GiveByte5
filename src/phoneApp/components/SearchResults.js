@@ -1,20 +1,33 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
-import { View, Text, FlatList, ActivityIndicator, Image } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text, FlatList, ActivityIndicator, Image, TouchableOpacity } from 'react-native';
+import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { createHomeStyles } from '../screens/HomeScreen/HomeScreen.styles';
 import RestaurantCard from './RestaurantCard';
+import { CartContext } from '../context/CartContext';
+import { calculateDistance } from '../utils/restaurantUtils';
+import { getCurrentUser } from '../services/api';
 
 export default function SearchResults({ query, results, isSearching, onRestaurantPress }) {
   const { colors } = useTheme();
   const homeStyles = createHomeStyles(colors);
+  const navigation = useNavigation();
+  const { addToCart } = useContext(CartContext);
 
-  const renderRestaurantCard = ({ item }) => (
-    <RestaurantCard
-      restaurant={item}
-      onPress={onRestaurantPress}
-    />
-  );
+  const currentUser = getCurrentUser();
+  const userLocation = currentUser?.address;
+
+  const renderRestaurantCard = ({ item }) => {
+    const distance = calculateDistance(userLocation, item.address);
+    return (
+      <RestaurantCard
+        restaurant={item}
+        distance={distance}
+        onPress={onRestaurantPress}
+      />
+    );
+  };
 
   return (
     <View style={homeStyles.searchResultsContainer}>
@@ -55,16 +68,41 @@ export default function SearchResults({ query, results, isSearching, onRestauran
         <View style={homeStyles.searchSection}>
           <Text style={homeStyles.searchSectionTitle}>Menu Items</Text>
           {results.products.map((product) => (
-            <View key={product.id || product._id} style={homeStyles.productItem}>
+            <TouchableOpacity 
+              key={product.id || product._id} 
+              style={homeStyles.productItem}
+              onPress={() => {
+                if (product.restaurantId) {
+                  navigation.navigate('Restaurant', { restaurant: product.restaurantId });
+                }
+              }}
+            >
               <View style={homeStyles.productInfo}>
                 <Text style={homeStyles.productName}>{product.name}</Text>
                 <Text style={homeStyles.productDescription} numberOfLines={2}>{product.description}</Text>
                 <Text style={homeStyles.productPrice}>₪{product.price}</Text>
               </View>
-              {!!product.image && (
-                <Image source={{ uri: product.image }} style={homeStyles.productImage} />
-              )}
-            </View>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                {!!product.image && (
+                  <Image source={{ uri: product.image }} style={homeStyles.productImage} />
+                )}
+                <TouchableOpacity 
+                  style={[homeStyles.productAddButton, { backgroundColor: colors.primary }]}
+                  onPress={() => {
+                    const resObj = product.restaurantId || {};
+                    const rId = resObj._id || resObj.id || product.restaurantId;
+                    const dFee = resObj.deliveryFee || 0;
+                    addToCart({ 
+                      ...product,
+                      restaurantId: rId,
+                      deliveryFee: dFee
+                    });
+                  }}
+                >
+                  <MaterialIcons name="add" size={20} color={colors.white} />
+                </TouchableOpacity>
+              </View>
+            </TouchableOpacity>
           ))}
         </View>
       )}

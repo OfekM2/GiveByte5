@@ -6,7 +6,8 @@ import { createHomeStyles } from '../screens/HomeScreen/HomeScreen.styles';
 import CategoryCarousel from './CategoryCarousel';
 import RecommendationsCarousel from './RecommendationsCarousel';
 import RestaurantCard from './RestaurantCard';
-import { filterByCategory } from '../utils/restaurantUtils';
+import { filterByCategory, calculateDistance } from '../utils/restaurantUtils';
+import { getCurrentUser } from '../services/api';
 
 export default function DefaultHomeFeed({
   categories,
@@ -22,13 +23,19 @@ export default function DefaultHomeFeed({
   const homeStyles = createHomeStyles(colors);
 
   const filteredRestaurants = filterByCategory(restaurants, selectedCategory);
+  const currentUser = getCurrentUser();
+  const userLocation = currentUser?.address;
 
-  const renderRestaurantCard = ({ item }) => (
-    <RestaurantCard
-      restaurant={item}
-      onPress={onRestaurantPress}
-    />
-  );
+  const renderRestaurantCard = ({ item }) => {
+    const distance = calculateDistance(userLocation, item.address);
+    return (
+      <RestaurantCard
+        restaurant={item}
+        distance={distance}
+        onPress={onRestaurantPress}
+      />
+    );
+  };
 
   return (
     <View style={{ flex: 1 }}>

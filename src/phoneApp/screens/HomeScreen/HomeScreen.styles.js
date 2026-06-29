@@ -169,4 +169,12 @@ export const createHomeStyles = (colors) => StyleSheet.create({
     borderRadius: 8,
     backgroundColor: '#f5f5f5',
   },
+  productAddButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 12,
+  },
 });

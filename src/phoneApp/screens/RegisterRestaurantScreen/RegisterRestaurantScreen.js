@@ -9,6 +9,7 @@ import { Picker } from '@react-native-picker/picker';
 import { styles } from './RegisterRestaurantScreen.styles';
 import FormInput from '../../components/FormInput';
 import PrimaryButton from '../../components/PrimaryButton';
+import CategoryPickerModal from '../../components/CategoryPickerModal';
 import { createRestaurant, updateRestaurant } from '../../services/api';
 
 const availableCategories = ['Italian', 'Mexican', 'Sushi', 'Burger', 'Wine Bar', 'French', 'Indian', 'Chinese', 'Thai', 'Greek', 'Steakhouse', 'Seafood', 'Bakery & Cafe', 'Pizzeria', 'BBQ'];
@@ -34,6 +35,7 @@ export default function RegisterRestaurantScreen({ route, navigation }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [errorMessage, setErrorMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showCategoryPicker, setShowCategoryPicker] = useState(false);
 
   const handleFieldChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -135,19 +137,23 @@ export default function RegisterRestaurantScreen({ route, navigation }) {
 
         <View style={styles.pickerContainer}>
           <Text style={styles.pickerLabel}>Category</Text>
-          <View style={styles.pickerWrapper}>
-            <Picker
-              selectedValue={formData.category}
-              onValueChange={v => handleFieldChange('category', v)}
-              style={styles.picker}
-            >
-              <Picker.Item label="Select a category" value="" color={colors.placeholder} />
-              {availableCategories.map(cat => (
-                <Picker.Item key={cat} label={cat} value={cat} />
-              ))}
-            </Picker>
-          </View>
+          <TouchableOpacity 
+            style={[styles.pickerWrapper, { paddingHorizontal: 16, height: 50, justifyContent: 'center' }]}
+            onPress={() => setShowCategoryPicker(true)}
+          >
+            <Text style={{ color: formData.category ? colors.textDark : colors.placeholder, fontSize: 16 }}>
+              {formData.category || 'Select a category'}
+            </Text>
+          </TouchableOpacity>
         </View>
+
+        <CategoryPickerModal
+          visible={showCategoryPicker}
+          onClose={() => setShowCategoryPicker(false)}
+          categories={availableCategories}
+          selectedCategory={formData.category}
+          onSelect={(cat) => handleFieldChange('category', cat)}
+        />
         {!!fieldErrors.category && <Text style={styles.fieldErrorText}>{fieldErrors.category}</Text>}
 
         <FormInput
