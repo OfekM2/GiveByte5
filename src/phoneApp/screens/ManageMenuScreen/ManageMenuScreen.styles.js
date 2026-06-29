@@ -4,7 +4,7 @@ import { FontSizes, FontWeights } from '../../constants/typography';
 export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: colors.background,
   },
   header: {
     flexDirection: 'row',
@@ -13,7 +13,7 @@ export const createStyles = (colors) => StyleSheet.create({
     paddingVertical: 14,
     backgroundColor: colors.white,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f3f5',
+    borderBottomColor: colors.inputBorder,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -49,7 +49,7 @@ export const createStyles = (colors) => StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 12,
-    backgroundColor: '#e9ecef',
+    backgroundColor: colors.inputBackground,
     marginRight: 12,
   },
   productInfo: {
@@ -76,7 +76,7 @@ export const createStyles = (colors) => StyleSheet.create({
     justifyContent: 'space-between',
     paddingLeft: 12,
     borderLeftWidth: 1,
-    borderLeftColor: '#f1f3f5',
+    borderLeftColor: colors.inputBorder,
   },
   actionButton: {
     padding: 8,
