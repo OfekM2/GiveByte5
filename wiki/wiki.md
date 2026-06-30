@@ -21,6 +21,10 @@ npm install
 npx expo start
 ```
 
+**Step 4:** Once the Expo bundler starts, choose your testing environment:
+**Physical Device:** Scan the QR code that appears in the terminal using the Expo Go app. Important: Ensure both your phone and the computer running the server are connected to the exact same Wi-Fi network.
+**Android Emulator:** Press a in the terminal to launch the app on a running emulator (this assumes Expo Go is already installed on the emulator).
+
 *(You can also seed the database with sample data by running `npm run seed` in the `src/web_server` directory).*
 
 ![Commands](photos_app/commands.png)

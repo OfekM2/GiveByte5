@@ -8,7 +8,7 @@ Our application is a full-stack food delivery platform simulating a Wolt-like ex
 1. **The Mobile Client:** A React Native application providing a complete mobile user flow and interface, mirroring the functionality of the web app.
 2. **The Web Client:** A dynamic Web application built with React, providing a complete user flow and interface for browsers.
 3. **The Web Server:** Written in Node.js (Express) using MVC architecture. It provides a RESTful API and manages the food delivery data (users, restaurants, menus, orders) persistently using **MongoDB** via Mongoose.
-4. **The Recommendation Server:** Written in C++. Currently, the integration is running behind the scenes: for example, when a user adds a product to their cart, the Node.js server registers this action as a "view" by sending a command over a TCP socket to the C++ server.
+4. **The Recommendation Server:** Written in C++. This server is fully integrated with the system via TCP sockets and actively serves personalized restaurant recommendations to logged-in users based on their past orders.
 
 ## Screenshots & System Demonstration
 
@@ -31,8 +31,8 @@ When a user browses the app, the client communicates with the Web API. The Node.
 To ensure a clear separation between the assignments:
 * **Assignment 2:** The TCP server, recommendation algorithm, and all the C++ code can be viewed here: https://github.com/RonGo201/GiveByte2
 * **Assignment 3:** The Node.js Web Server and MVC architecture can be viewed here: https://github.com/OfekM2/GiveByte3
-* **Assignment 4:** Integration of the React Frontend, complete UI, and end-to-end functionality.
-* **Assignment 5:** Addition of the React Native Mobile app, transition to persistent MongoDB storage, and full agile project management via Jira.
+* **Assignment 4:** Integration of the React Frontend, complete UI, and end-to-end functionality can be viewed here: https://github.com/OfekM2/GiveByte4
+* **Assignment 5:** Addition of the React Native Mobile app, transition to persistent MongoDB storage, and full integration of the c++ recommendation system.
 
 ## How to run
 
@@ -57,17 +57,6 @@ npm install
 npx expo start
 ```
 
-### Seed the Database
-
-After `docker compose up`, the database is empty. To populate it with sample data (users, restaurants, and menu items), run:
-
-```bash
-cd src/web_server
-npm run seed
-```
-
-This inserts sample restaurants, products, and two test users:
-| Role | Username | Password |
-|------|----------|----------|
-| Customer | `john` | `John1234` |
-| Admin | `admin` | `Admin1234` |
+Once the Expo bundler starts, choose your testing environment:
+**Physical Device:** Scan the QR code that appears in the terminal using the Expo Go app. Important: Ensure both your phone and the computer running the server are connected to the exact same Wi-Fi network.
+**Android Emulator:** Press a in the terminal to launch the app on a running emulator (this assumes Expo Go is already installed on the emulator).

@@ -50,6 +50,16 @@ const users = [
     role: 'admin'
   },
   {
+    username: 'alice',
+    password: 'Alice1234',
+    name: 'Alice Wonderland',
+    phoneNumber: '0505555555',
+    email: 'alice@example.com',
+    address: { x: 32.06, y: 34.75 },
+    image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=alice',
+    role: 'customer'
+  },
+  {
     username: 'owner1',
     password: 'Owner1234',
     name: 'First Owner',
@@ -141,6 +151,36 @@ const restaurants = [
     rating: 4.2,
     deliveryFee: 5,
     image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=250&fit=crop'
+  },
+  {
+    name: 'Taco Fiesta',
+    address: { x: 32.09, y: 34.76 },
+    phoneNumber: '0528888888',
+    description: 'Authentic street tacos, burritos, and fresh guacamole.',
+    category: 'Mexican',
+    rating: 4.6,
+    deliveryFee: 0,
+    image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=250&fit=crop'
+  },
+  {
+    name: 'Green Bowl',
+    address: { x: 32.05, y: 34.74 },
+    phoneNumber: '0529999999',
+    description: 'Fresh organic salads, grain bowls, and smoothies.',
+    category: 'Healthy',
+    rating: 4.8,
+    deliveryFee: 12,
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=250&fit=crop'
+  },
+  {
+    name: 'Sweet Tooth',
+    address: { x: 32.08, y: 34.79 },
+    phoneNumber: '0520000000',
+    description: 'Artisanal ice cream, decadent sundaes, and fresh waffles.',
+    category: 'Dessert',
+    rating: 4.9,
+    deliveryFee: 5,
+    image: 'https://images.unsplash.com/photo-1563805042-7684c8a9e9cb?w=400&h=250&fit=crop'
   }
 ];
 
@@ -168,6 +208,20 @@ const productsByRestaurant = {
   'El Fuego BBQ': [
     { name: 'Smoked Brisket Plate', type: 'Main', price: 68, description: '12-hour smoked brisket with coleslaw and cornbread.', image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=300&h=200&fit=crop' },
     { name: 'BBQ Wings (10 pcs)', type: 'Main', price: 42, description: 'Grilled wings glazed with smoky BBQ sauce.', image: 'https://images.unsplash.com/photo-1527477396000-e27163b0bb24?w=300&h=200&fit=crop' },
+  ],
+  'Taco Fiesta': [
+    { name: 'Carne Asada Tacos (3 pcs)', type: 'Main', price: 45, description: 'Grilled steak tacos with cilantro and onions on corn tortillas.', image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=300&h=200&fit=crop' },
+    { name: 'Chicken Burrito', type: 'Main', price: 48, description: 'Large flour tortilla filled with grilled chicken, rice, beans, and salsa.', image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=300&h=200&fit=crop' },
+    { name: 'Guacamole & Chips', type: 'Side', price: 25, description: 'House-made guacamole served with crispy tortilla chips.', image: 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=300&h=200&fit=crop' },
+  ],
+  'Green Bowl': [
+    { name: 'Quinoa Power Bowl', type: 'Main', price: 52, description: 'Quinoa, roasted sweet potatoes, kale, chickpeas, and tahini dressing.', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=200&fit=crop' },
+    { name: 'Green Goddess Smoothie', type: 'Drink', price: 28, description: 'Spinach, mango, banana, and coconut water.', image: 'https://images.unsplash.com/photo-1610970881699-44a5587ce578?w=300&h=200&fit=crop' },
+    { name: 'Avocado Toast', type: 'Side', price: 35, description: 'Sourdough toast topped with mashed avocado, cherry tomatoes, and microgreens.', image: 'https://images.unsplash.com/photo-1588137378633-dea1336ce1e2?w=300&h=200&fit=crop' },
+  ],
+  'Sweet Tooth': [
+    { name: 'Chocolate Fudge Sundae', type: 'Dessert', price: 32, description: 'Three scoops of vanilla ice cream with hot fudge, whipped cream, and a cherry.', image: 'https://images.unsplash.com/photo-1563805042-7684c8a9e9cb?w=300&h=200&fit=crop' },
+    { name: 'Belgian Waffle', type: 'Dessert', price: 38, description: 'Warm waffle topped with fresh berries and maple syrup.', image: 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=300&h=200&fit=crop' },
   ],
 };
 
@@ -213,87 +267,72 @@ async function seed() {
   }
   console.log(`Inserted ${productCount} products.`);
 
-  // Insert a sample order for 'john' from 'Bella Pasta'
-  const john = createdUsers.find(u => u.username === 'john');
-  const bellaPasta = createdRestaurants.find(r => r.name === 'Bella Pasta');
-  if (john && bellaPasta) {
-    const pastaProducts = await Product.find({ restaurantId: bellaPasta._id });
-    if (pastaProducts.length > 0) {
-      const orderItems = pastaProducts.slice(0, 2).map(p => ({
+  // Helper to create an order
+  const createOrder = async (username, restaurantName, numItems = 2) => {
+    const user = createdUsers.find(u => u.username === username);
+    const rest = createdRestaurants.find(r => r.name === restaurantName);
+    if (!user || !rest) return;
+    
+    const prods = await Product.find({ restaurantId: rest._id });
+    if (prods.length > 0) {
+      const orderItems = prods.slice(0, numItems).map(p => ({
         productId: p._id,
         productName: p.name,
         quantity: 1,
         productPrice: p.price,
         itemPrice: p.price
       }));
-      const totalPrice = orderItems.reduce((sum, item) => sum + item.itemPrice, 0) + (bellaPasta.deliveryFee || 0);
+      const totalPrice = orderItems.reduce((sum, item) => sum + item.itemPrice, 0) + (rest.deliveryFee || 0);
 
       await Order.create({
-        userId: john._id,
-        restaurantId: bellaPasta._id,
+        userId: user._id,
+        restaurantId: rest._id,
         date: new Date().toISOString(),
         items: orderItems,
         totalPrice: totalPrice
       });
-      console.log("Inserted 1 sample order for 'john'.\n");
+      console.log(`Inserted order for '${username}' from '${restaurantName}'.`);
     }
-  }
+  };
 
-  // Insert a sample order for 'bob' from 'Tokyo Roll'
-  const bob = createdUsers.find(u => u.username === 'bob');
-  const tokyoRollForBob = createdRestaurants.find(r => r.name === 'Tokyo Roll');
-  if (bob && tokyoRollForBob) {
-    const tokyoProducts = await Product.find({ restaurantId: tokyoRollForBob._id });
-    if (tokyoProducts.length > 0) {
-      const orderItems = tokyoProducts.slice(0, 2).map(p => ({
-        productId: p._id,
-        productName: p.name,
-        quantity: 1,
-        productPrice: p.price,
-        itemPrice: p.price
-      }));
-      const totalPrice = orderItems.reduce((sum, item) => sum + item.itemPrice, 0) + (tokyoRollForBob.deliveryFee || 0);
+  // Alice orders
+  await createOrder('alice', 'Green Bowl');
+  await createOrder('alice', 'Tokyo Roll');
 
-      await Order.create({
-        userId: bob._id,
-        restaurantId: tokyoRollForBob._id,
-        date: new Date().toISOString(),
-        items: orderItems,
-        totalPrice: totalPrice
-      });
-      console.log("Inserted 1 sample order for 'bob'.\n");
-    }
-  }
+  // John orders
+  await createOrder('john', 'Taco Fiesta');
+  await createOrder('john', 'Tokyo Roll');
+
+  // Bob orders
+  await createOrder('bob', 'The Burger Joint');
+  await createOrder('bob', 'El Fuego BBQ');
 
   // Seed the C++ server with realistic views via TCP to keep memory in sync
-  const admin = createdUsers.find(u => u.username === 'admin');
-  const tokyoRoll = createdRestaurants.find(r => r.name === 'Tokyo Roll');
+  const { sendCommandToTCP } = require('./services/tcpClient');
+  
+  const recordView = async (username, restaurantName) => {
+    const user = createdUsers.find(u => u.username === username);
+    const rest = createdRestaurants.find(r => r.name === restaurantName);
+    if (!user || !rest) return;
+    
+    const prods = await Product.find({ restaurantId: rest._id });
+    for (const p of prods) {
+      let res = await sendCommandToTCP(`PATCH ${user._id} ${p._id}`);
+      if (res && res.startsWith('404')) {
+          await sendCommandToTCP(`POST ${user._id} ${p._id}`);
+      }
+    }
+  };
 
-  if (john && admin && bellaPasta && tokyoRoll) {
-      const { sendCommandToTCP } = require('./services/tcpClient');
-      const recordView = async (userId, productId) => {
-          let res = await sendCommandToTCP(`PATCH ${userId} ${productId}`);
-          if (res.startsWith('404')) {
-              await sendCommandToTCP(`POST ${userId} ${productId}`);
-          }
-      };
-
-      const bellaProducts = await Product.find({ restaurantId: bellaPasta._id });
-      const tokyoProducts = await Product.find({ restaurantId: tokyoRoll._id });
-      
-      // John viewed Bella Pasta's products
-      for (const p of bellaProducts) {
-          await recordView(john._id, p._id);
-      }
-      // Admin viewed Bella Pasta's products AND Tokyo Roll's products
-      for (const p of bellaProducts) {
-          await recordView(admin._id, p._id);
-      }
-      for (const p of tokyoProducts) {
-          await recordView(admin._id, p._id);
-      }
-      console.log(`Seeded C++ memory with ${bellaProducts.length * 2 + tokyoProducts.length} views via TCP.`);
-  }
+  // Seed views corresponding to their orders to populate collaborative filtering model
+  await recordView('alice', 'Tokyo Roll');
+  await recordView('alice', 'Green Bowl');
+  await recordView('john', 'Tokyo Roll');
+  await recordView('john', 'Taco Fiesta');
+  await recordView('bob', 'The Burger Joint');
+  await recordView('bob', 'El Fuego BBQ');
+  
+  console.log('\nSeeded C++ memory with views via TCP for recommendations.\n');
 
   // Summary
   console.log('── Seed Complete ──');
@@ -303,6 +342,7 @@ async function seed() {
   console.log('\nTest credentials:');
   console.log('  Customer → username: john, password: John1234');
   console.log('  Customer → username: bob, password: Bob12345');
+  console.log('  Customer → username: alice, password: Alice1234');
   console.log('  Admin    → username: admin, password: Admin1234');
 
   await mongoose.disconnect();
