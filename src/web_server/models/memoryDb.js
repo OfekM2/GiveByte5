@@ -251,7 +251,7 @@ class MemoryDb {
                 { name: { $regex: regex } },
                 { description: { $regex: regex } }
             ]
-        });
+        }).populate('restaurantId');
 
         return { restaurants, products };
     }

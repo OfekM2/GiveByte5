@@ -7,7 +7,7 @@ import { fetchUserProfile, logout } from '../../services/api';
 import { createStyles } from './ProfileScreen.styles';
 
 export default function ProfileScreen({ navigation }) {
-  const { colors } = useTheme();
+  const { colors, setLightMode } = useTheme();
   const styles = createStyles(colors);
 
   const [user, setUser] = useState(null);
@@ -32,6 +32,7 @@ export default function ProfileScreen({ navigation }) {
   }, []);
 
   const handleLogout = () => {
+    setLightMode();
     logout();
     navigation.reset({
       index: 0,

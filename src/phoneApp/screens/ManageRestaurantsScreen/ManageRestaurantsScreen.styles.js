@@ -4,7 +4,7 @@ import { FontSizes, FontWeights } from '../../constants/typography';
 export const createStyles = (colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: colors.background,
   },
   header: {
     flexDirection: 'row',
@@ -14,7 +14,7 @@ export const createStyles = (colors) => StyleSheet.create({
     paddingVertical: 14,
     backgroundColor: colors.white,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f3f5',
+    borderBottomColor: colors.inputBorder,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -37,7 +37,7 @@ export const createStyles = (colors) => StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#e9ecef',
+    backgroundColor: colors.inputBackground,
   },
   listContainer: {
     paddingBottom: 24,
@@ -63,7 +63,7 @@ export const createStyles = (colors) => StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 8,
-    backgroundColor: '#e9ecef',
+    backgroundColor: colors.inputBackground,
     marginRight: 12,
   },
   restaurantDetails: {
@@ -83,7 +83,7 @@ export const createStyles = (colors) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: '#f1f3f5',
+    borderTopColor: colors.inputBorder,
     paddingTop: 12,
   },
   actionButton: {

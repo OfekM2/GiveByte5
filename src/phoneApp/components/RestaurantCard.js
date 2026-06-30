@@ -17,10 +17,12 @@ export default function RestaurantCard({ restaurant, distance, onPress }) {
 
   const { name, category, rating, deliveryFee, image } = restaurant;
 
-  // Calculate estimated delivery time from distance (same logic as web client)
+  // Calculate estimated delivery time from distance (distance is now scaled)
   let deliveryTime = null;
   if (Number.isFinite(distance)) {
-    const roundedTime = Math.round(distance / 5) * 5;
+    // Add 15 minutes base prep time so even exact same locations show 15 min
+    const totalTime = distance + 15;
+    const roundedTime = Math.round(totalTime / 5) * 5;
     deliveryTime = roundedTime > 90 ? '90+' : `${roundedTime}`;
   }
 
@@ -30,14 +32,9 @@ export default function RestaurantCard({ restaurant, distance, onPress }) {
       onPress={() => onPress?.(restaurant)}
       activeOpacity={0.85}
     >
-      {/* Image with delivery time badge */}
+      {/* Image */}
       <View style={styles.imageContainer}>
         <Image source={{ uri: image }} style={styles.image} />
-        {deliveryTime !== null && (
-          <View style={styles.timeBadge}>
-            <Text style={styles.timeBadgeText}>{deliveryTime} min</Text>
-          </View>
-        )}
       </View>
 
       {/* Card info */}
@@ -48,12 +45,12 @@ export default function RestaurantCard({ restaurant, distance, onPress }) {
         <Text style={styles.category}>{category}</Text>
 
         <View style={styles.metaRow}>
-          <View style={styles.ratingContainer}>
-            <Ionicons name="star" size={14} color={colors.ratingGold} />
-            <Text style={styles.ratingText}>{rating}</Text>
+          <View style={styles.timeContainer}>
+            <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
+            <Text style={styles.timeText}>{deliveryTime ? `${deliveryTime} min` : '--'}</Text>
           </View>
           <Text style={styles.deliveryFee}>
-            {deliveryFee === 0 ? 'Free delivery' : `NIS ${deliveryFee} delivery`}
+            {deliveryFee === 0 ? 'Free delivery' : `₪${deliveryFee} delivery`}
           </Text>
         </View>
       </View>
@@ -85,25 +82,6 @@ const createStyles = (colors) => StyleSheet.create({
     height: '100%',
     resizeMode: 'cover',
   },
-  timeBadge: {
-    position: 'absolute',
-    bottom: 8,
-    right: 8,
-    backgroundColor: colors.white,
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.15,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  timeBadgeText: {
-    fontSize: 12,
-    fontWeight: FontWeights.semiBold,
-    color: colors.textDark,
-  },
   info: {
     padding: 12,
   },
@@ -129,15 +107,15 @@ const createStyles = (colors) => StyleSheet.create({
     marginTop: 8,
     gap: 12,
   },
-  ratingContainer: {
+  timeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
+    gap: 4,
   },
-  ratingText: {
+  timeText: {
     fontSize: FontSizes.small,
     fontWeight: FontWeights.semiBold,
-    color: colors.textDark,
+    color: colors.textSecondary,
   },
   deliveryFee: {
     fontSize: FontSizes.small,

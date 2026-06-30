@@ -4,6 +4,7 @@ import { lightColors, darkColors } from '../constants/colors';
 const ThemeContext = createContext({
   isDarkMode: false,
   toggleTheme: () => {},
+  setLightMode: () => {},
   colors: lightColors,
 });
 
@@ -14,10 +15,14 @@ export const ThemeProvider = ({ children }) => {
     setIsDarkMode((prev) => !prev);
   };
 
+  const setLightMode = () => {
+    setIsDarkMode(false);
+  };
+
   const colors = useMemo(() => (isDarkMode ? darkColors : lightColors), [isDarkMode]);
 
   return (
-    <ThemeContext.Provider value={{ isDarkMode, toggleTheme, colors }}>
+    <ThemeContext.Provider value={{ isDarkMode, toggleTheme, setLightMode, colors }}>
       {children}
     </ThemeContext.Provider>
   );

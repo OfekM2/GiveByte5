@@ -298,7 +298,8 @@ export async function createRestaurant(payload) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.error || 'Failed to create restaurant');
   }
-  return response.json();
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 export async function updateRestaurant(id, payload) {
@@ -314,7 +315,8 @@ export async function updateRestaurant(id, payload) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.error || 'Failed to update restaurant');
   }
-  return response.json();
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 export async function deleteRestaurant(id) {
@@ -329,7 +331,8 @@ export async function deleteRestaurant(id) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.error || 'Failed to delete restaurant');
   }
-  return response.json();
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 export async function createProduct(restaurantId, payload) {
@@ -345,7 +348,8 @@ export async function createProduct(restaurantId, payload) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.error || 'Failed to create product');
   }
-  return response.json();
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 export async function updateProduct(restaurantId, productId, payload) {
@@ -361,7 +365,8 @@ export async function updateProduct(restaurantId, productId, payload) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.error || 'Failed to update product');
   }
-  return response.json();
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 export async function deleteProduct(restaurantId, productId) {
@@ -376,5 +381,6 @@ export async function deleteProduct(restaurantId, productId) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.error || 'Failed to delete product');
   }
-  return response.json();
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }

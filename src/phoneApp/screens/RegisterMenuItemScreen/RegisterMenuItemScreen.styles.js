@@ -13,7 +13,7 @@ export const createStyles = (colors) => StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f3f5',
+    borderBottomColor: colors.inputBorder,
   },
   backButton: {
     padding: 4,

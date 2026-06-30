@@ -30,6 +30,16 @@ const users = [
     role: 'customer'
   },
   {
+    username: 'bob',
+    password: 'Bob12345',
+    name: 'Bob Smith',
+    phoneNumber: '0501234568',
+    email: 'bob@example.com',
+    address: { x: 32.09, y: 34.79 },
+    image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=bob',
+    role: 'customer'
+  },
+  {
     username: 'admin',
     password: 'Admin1234',
     name: 'Admin User',
@@ -229,6 +239,32 @@ async function seed() {
     }
   }
 
+  // Insert a sample order for 'bob' from 'Tokyo Roll'
+  const bob = createdUsers.find(u => u.username === 'bob');
+  const tokyoRollForBob = createdRestaurants.find(r => r.name === 'Tokyo Roll');
+  if (bob && tokyoRollForBob) {
+    const tokyoProducts = await Product.find({ restaurantId: tokyoRollForBob._id });
+    if (tokyoProducts.length > 0) {
+      const orderItems = tokyoProducts.slice(0, 2).map(p => ({
+        productId: p._id,
+        productName: p.name,
+        quantity: 1,
+        productPrice: p.price,
+        itemPrice: p.price
+      }));
+      const totalPrice = orderItems.reduce((sum, item) => sum + item.itemPrice, 0) + (tokyoRollForBob.deliveryFee || 0);
+
+      await Order.create({
+        userId: bob._id,
+        restaurantId: tokyoRollForBob._id,
+        date: new Date().toISOString(),
+        items: orderItems,
+        totalPrice: totalPrice
+      });
+      console.log("Inserted 1 sample order for 'bob'.\n");
+    }
+  }
+
   // Seed the C++ server with realistic views via TCP to keep memory in sync
   const admin = createdUsers.find(u => u.username === 'admin');
   const tokyoRoll = createdRestaurants.find(r => r.name === 'Tokyo Roll');
@@ -266,6 +302,7 @@ async function seed() {
   console.log(`  Products:    ${productCount}`);
   console.log('\nTest credentials:');
   console.log('  Customer → username: john, password: John1234');
+  console.log('  Customer → username: bob, password: Bob12345');
   console.log('  Admin    → username: admin, password: Admin1234');
 
   await mongoose.disconnect();
