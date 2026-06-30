@@ -10,33 +10,10 @@ Our application is a full-stack food delivery platform simulating a Wolt-like ex
 3. **The Web Server:** Written in Node.js (Express) using MVC architecture. It provides a RESTful API and manages the food delivery data (users, restaurants, menus, orders) persistently using **MongoDB** via Mongoose.
 4. **The Recommendation Server:** Written in C++. Currently, the integration is running behind the scenes: for example, when a user adds a product to their cart, the Node.js server registers this action as a "view" by sending a command over a TCP socket to the C++ server.
 
-## Screenshots
+## Screenshots & System Demonstration
 
-### Web App Screenshots
-Login and Registretion pages:
-* ![Login Page](Example_of_usage/login.png)
-* ![Register Page](Example_of_usage/register.png)
+Please refer to the [GiveByte Wiki](wiki/wiki.md) for a complete visual demonstration of the system, including how to bring up the environment, login/registration flows, and full usage of both the Mobile App and the Web App.
 
-After login as a restaurant owner adding restaurants and products is available here: 
-* ![](Example_of_usage/homepage_owner.png)
-* ![](Example_of_usage/restaurant_management.png)
-* ![](Example_of_usage/register_restaurant.png)
-* ![](Example_of_usage/restaurant_menu_management.png)
-* ![](Example_of_usage/add_menu_item.png)
-
-After login as a customer browsing restaurants, placing orders and viewing the cart is available here:
-* ![](Example_of_usage/homepage.png)
-* ![](Example_of_usage/restaurant_menu.png)
-* ![](Example_of_usage/order.png)
-
-### Mobile App Screenshots
-* Login Page: 
-* Register Page: 
-* Customer Homepage: 
-* Restaurant Menu: 
-* Order/Cart: 
-
-There are many more small features that we have implemented in our project, such as editing user profiles, viewing order history, and more. We encourage you to explore the app to discover all the functionalities we have built!
 
 ## Work Process
 We manage our development process using Jira and GitHub. 
